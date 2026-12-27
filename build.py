@@ -1732,7 +1732,19 @@ def build_redirects() -> str:
                 f"/providers/{old}/index.md /providers/{new}/index.md 301",
                 f"/data/{old}.json /data/{new}.json 301",
             ]
-    return "\n".join(lines) + ("\n" if lines else "")
+    lines += [
+        "/providers.json /data/providers.json 301",
+        "/data.json /data/providers.json 301",
+        "/sandboxes.json /data/providers.json 301",
+        "/openapi.json /data/schema.json 301",
+        "/rss.xml /feed.xml 301",
+        "/feed /feed.xml 301",
+        "/changelog /feed.xml 301",
+        "/v1/providers /v1/sandboxes 301",
+        "/providers / 301",
+        "/providers/ / 301",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def build_readme() -> str:
@@ -1811,6 +1823,7 @@ def main() -> None:
         "total_sandboxes": total_sandboxes(active_providers()),
     }
     (DIST / "changelog.json").write_text(json.dumps(changelog, indent=2) + "\n")
+    (DIST / "health").write_text(json.dumps({"status": "ok", "site": WEBSITE}) + "\n")
 
     for p in ROWS:
         ps = slug(p["name"])
@@ -1874,6 +1887,11 @@ def main() -> None:
 /sandboxes
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
+
+/health
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8

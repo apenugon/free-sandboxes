@@ -376,6 +376,25 @@ class FormerAddressesRedirect(unittest.TestCase):
         # An address that a listed provider uses is never redirected away.
         self.assertNotIn("/providers/runtime/ /providers/briq/", out)
 
+    def test_build_redirects_static_aliases(self):
+        from unittest import mock
+        import build
+        with mock.patch.object(build, "ROWS", []):
+            lines = build.build_redirects().splitlines()
+        for rule in (
+            "/providers.json /data/providers.json 301",
+            "/data.json /data/providers.json 301",
+            "/sandboxes.json /data/providers.json 301",
+            "/openapi.json /data/schema.json 301",
+            "/rss.xml /feed.xml 301",
+            "/feed /feed.xml 301",
+            "/changelog /feed.xml 301",
+            "/v1/providers /v1/sandboxes 301",
+            "/providers / 301",
+            "/providers/ / 301",
+        ):
+            self.assertIn(rule, lines)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
