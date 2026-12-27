@@ -246,11 +246,11 @@ function render(app) {
     const pSlug = esc(SLUGS[p.name]);
     panel.innerHTML = `<div class="panel-head">
       <div class="provider-title-row">
-        <h2 style="display:inline;margin:0;"><a href="/providers/${pSlug}/" style="text-decoration:none;">${esc(p.name)}</a></h2>
+        <h2 style="display:inline;margin:0;"><a href="/${pSlug}/" style="text-decoration:none;">${esc(p.name)}</a></h2>
         <span class="ftype">${esc(p.free_type)}</span>${kindChip}<span class="amchip">${esc(AM[p.access_method] || p.access_method)}</span>${cardChip}${capChips}
       </div>
       <div class="panel-links">
-        <a href="/providers/${pSlug}/"><strong>Full provider guide →</strong></a>
+        <a href="/${pSlug}/"><strong>Full provider guide →</strong></a>
         <span>·</span>
         <a href="${esc(p.url)}" target="_blank" rel="noopener">Official pricing</a>
         <span>·</span>
@@ -258,7 +258,7 @@ function render(app) {
         <span>·</span>
         <a href="/data/${pSlug}.json">JSON</a>
         <span>·</span>
-        <a href="/providers/${pSlug}/index.md">Markdown</a>
+        <a href="/${pSlug}/index.md">Markdown</a>
       </div>
       <div class="pnotes">${esc(p.notes || "Verified free sandbox tier.")}</div>
       <div class="pnotes"><strong>SDKs:</strong> <code>${esc(sdks)}</code> · <strong>Agent primitives:</strong> ${primChips || "—"}</div>
@@ -268,7 +268,7 @@ function render(app) {
     <div class="table-wrap"><table><thead><tr>
       <th>Runtime</th><th>Allowance</th><th>Capabilities</th><th>Isolation</th><th>vCPU · RAM · Disk</th><th>GPU</th><th>Max session</th><th>Concurrency</th><th>Idle behavior</th><th>Verified</th>
     </tr></thead><tbody>${sboxes.map(sandboxRow).join("")}</tbody></table></div>
-    <div class="ftchips"><a href="/providers/${pSlug}/">Open /providers/${pSlug}/ for setup guide &amp; FAQ</a> · ${plural(sboxes.length, "runtime")} · ${methodLabel} · verified ${esc(p.verified)}</div>`;
+    <div class="ftchips"><a href="/${pSlug}/">Open /${pSlug}/ for setup guide &amp; FAQ</a> · ${plural(sboxes.length, "runtime")} · ${methodLabel} · verified ${esc(p.verified)}</div>`;
   }
 
   filterEl.addEventListener("input", () => { filter = filterEl.value.trim(); drawSidebar(); });

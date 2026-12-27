@@ -57,6 +57,24 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+PROVIDER_SEARCH_NAMES = {
+    "Modal Sandboxes": "modal",
+    "Upstash Box": "upstash",
+    "Vercel Sandbox": "vercel",
+    "Railway Sandboxes": "railway",
+    "Fly.io Sprites": "fly-sprites",
+    "Microsoft Azure": "azure",
+    "Oracle Cloud (OCI)": "oci",
+    "DigitalOcean": "digital-ocean",
+    "Linode (Akamai)": "linode",
+}
+
+
+def provider_slug(p) -> str:
+    name = p["name"] if isinstance(p, dict) else str(p)
+    return f"{PROVIDER_SEARCH_NAMES.get(name, slug(name))}-free-tier"
+
+
 def count_noun(n: int, noun: str) -> str:
     return f"{n} {noun}" if n == 1 else f"{n} {noun}s"
 
@@ -518,7 +536,7 @@ def footer_nav(verified: str, include_newsletter: bool = True) -> str:
     prov_cols_html = ""
     for col in prov_cols_items:
         lis = "\n".join(
-            f'<li><a href="/providers/{slug(p["name"])}/">{esc(p["name"])}</a> '
+            f'<li><a href="/{provider_slug(p)}/">{esc(p["name"])}</a> '
             f'<span style="color:#888;font-size:11.5px;">({esc(p["free_type"])})</span></li>'
             for p in col
         )
@@ -600,7 +618,7 @@ def answer_block() -> str:
     gpus = [p for p in act if _has_cap(p, "gpu")]
     preview = _featured_providers(act)
     rows_html = "\n".join(
-        f"<tr><td><a href=\"/providers/{slug(p['name'])}/\"><strong>{esc(p['name'])}</strong></a></td>"
+        f"<tr><td><a href=\"/{provider_slug(p)}/\"><strong>{esc(p['name'])}</strong></a></td>"
         f"<td>{esc(_KIND_LABELS.get(p.get('provider_kind', 'turnkey_sandbox'), 'Turnkey'))}</td>"
         f"<td>{esc(p['free_type'])}</td>"
         f"<td>{esc(', '.join(p.get('capabilities', [])))}</td>"
@@ -727,11 +745,11 @@ def build_html() -> str:
     s_total = total_sandboxes(act)
     title = f"{TITLE} — {len(act)} Verified $0 Cloud Sandboxes ({s_total} Runtimes)"
     desc = f"Machine-verified directory of {len(act)} active $0 hosted cloud sandboxes ({s_total} runtimes): Firecracker/KVM microVMs, containers, GPUs, and headless browsers."
-    slugs_map = {p["name"]: slug(p["name"]) for p in ROWS}
+    slugs_map = {p["name"]: provider_slug(p) for p in ROWS}
 
     full_rows = []
     for p in ROWS:
-        ps = slug(p["name"])
+        ps = provider_slug(p)
         kind = _KIND_LABELS.get(p.get("provider_kind", "turnkey_sandbox"), "Turnkey")
         caps = ", ".join(p.get("capabilities", []))
         prims = ", ".join(p.get("agent_primitives", []))
@@ -741,7 +759,7 @@ def build_html() -> str:
             gpu = s.get("gpu") if s.get("gpu") and s.get("gpu") != "None" else "—"
             caps_str = ", ".join(s.get("capabilities", [])) or caps
             full_rows.append(
-                f"<tr><td><a href=\"/providers/{ps}/\"><strong>{esc(p['name'])}</strong></a></td>"
+                f"<tr><td><a href=\"/{ps}/\"><strong>{esc(p['name'])}</strong></a></td>"
                 f"<td>{esc(kind)}</td>"
                 f"<td>{esc(p['free_type'])}</td>"
                 f"<td>{esc(s['name'])}</td>"
@@ -784,7 +802,7 @@ def build_html() -> str:
         ),
         (
             "How can an AI agent query FreeSandboxes without parsing HTML?",
-            f"Send Accept: text/markdown to any page (or fetch /index.md and /providers/<slug>/index.md), read /llms.txt or /llms-full.txt, query /v1/sandboxes for structured JSON, install /skill.md, or call browser-native WebMCP tools via navigator.modelContext.",
+            f"Send Accept: text/markdown to any page (or fetch /index.md and /<provider>-free-tier/index.md), read /llms.txt or /llms-full.txt, query /v1/sandboxes for structured JSON, install /skill.md, or call browser-native WebMCP tools via navigator.modelContext.",
         ),
     ]
 
@@ -874,7 +892,7 @@ def build_html() -> str:
 curl -s {WEBSITE}/v1/sandboxes | jq '.data[] | select(.free_tier.card_required == false) | {{provider: .free_tier.provider, runtime: .free_tier.runtime, allowance: .free_tier.allowance, isolation: .free_tier.isolation}}'
 
 # 2. Request any HTML route directly as agent-ready Markdown
-curl -sH "Accept: text/markdown" {WEBSITE}/providers/freestyle/
+curl -sH "Accept: text/markdown" {WEBSITE}/freestyle-free-tier/
 
 # 3. Install the FreeSandboxes skill for autonomous agent discovery
 curl -fsSL {WEBSITE}/skill.md -o ~/.agents/skills/free-sandboxes/SKILL.md</code></pre>
@@ -961,7 +979,7 @@ def build_index_md() -> str:
         st = "" if provider_is_active(p) else f" [{provider_status_text(p)}]"
         for s in p.get("sandboxes", []):
             lines.append(
-                f"| [{p['name']}]({WEBSITE}/providers/{slug(p['name'])}/){st} | {p['free_type']} | "
+                f"| [{p['name']}]({WEBSITE}/{provider_slug(p)}/){st} | {p['free_type']} | "
                 f"{s['name']} | {', '.join(s.get('capabilities', []))} | {s.get('isolation', 'Unknown')} | "
                 f"{s.get('allowance', '—')} | {s.get('max_session', 'Not published')} | "
                 f"{s.get('concurrency', 'Not published')} | {card_label(p)} |"
@@ -1002,13 +1020,13 @@ def _provider_quick_snippet(p: dict, ps: str) -> str:
         ]
     lines += [
         "",
-        f"# Full Markdown twin: curl -sH \"Accept: text/markdown\" {WEBSITE}/providers/{ps}/",
+        f"# Full Markdown twin: curl -sH \"Accept: text/markdown\" {WEBSITE}/{ps}/",
     ]
     return "\n".join(lines)
 
 
 def build_provider_page(p: dict) -> str:
-    ps = slug(p["name"])
+    ps = provider_slug(p)
     p_verified = p.get("verified", VERIFIED_MAX)
     kind_label = _KIND_LABELS.get(p.get("provider_kind", "turnkey_sandbox"), "Turnkey")
     sboxes = p.get("sandboxes", [])
@@ -1081,7 +1099,7 @@ def build_provider_page(p: dict) -> str:
             "@type": "WebPage",
             "name": title,
             "description": desc,
-            "url": f"{WEBSITE}/providers/{ps}/",
+            "url": f"{WEBSITE}/{ps}/",
             "dateModified": p_verified,
             "version": DATA_VERSION,
             "isPartOf": {"@type": "Dataset", "name": TITLE, "url": WEBSITE},
@@ -1109,7 +1127,7 @@ def build_provider_page(p: dict) -> str:
     snippet = _provider_quick_snippet(p, ps)
     faq_html = "\n".join(f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in p_faqs)
 
-    head = _html_head(title, desc, f"{WEBSITE}/providers/{ps}/", f"{WEBSITE}/providers/{ps}/index.md", graph=graph)
+    head = _html_head(title, desc, f"{WEBSITE}/{ps}/", f"{WEBSITE}/{ps}/index.md", graph=graph)
     return f"""{head}
 <body>
 <div class="wrap">
@@ -1129,7 +1147,7 @@ def build_provider_page(p: dict) -> str:
       <a href="/">← Directory</a> · <a href="{esc(p['url'])}" target="_blank" rel="noopener">Pricing</a> ·
       <a href="{esc(docs_url)}" target="_blank" rel="noopener">Docs</a> ·
       <a href="/data/{ps}.json">JSON</a> ·
-      <a href="/providers/{ps}/index.md">Markdown</a>
+      <a href="/{ps}/index.md">Markdown</a>
     </div>
   </header>
 
@@ -1199,7 +1217,7 @@ def build_provider_page(p: dict) -> str:
 
 
 def build_provider_md(p: dict) -> str:
-    ps = slug(p["name"])
+    ps = provider_slug(p)
     lines = [
         f"# {p['name']} ({p['free_type']})",
         "",
@@ -1214,7 +1232,7 @@ def build_provider_md(p: dict) -> str:
         f"- **Docs URL:** {p.get('docs_url') or p['url']}",
         f"- **JSON Data:** {WEBSITE}/data/{ps}.json",
         f"- **Verified:** {p.get('verified', VERIFIED_MAX)} ({p.get('verified_method', 'docs')})",
-        f"- **Canonical:** {WEBSITE}/providers/{ps}/",
+        f"- **Canonical:** {WEBSITE}/{ps}/",
         "",
         p.get("notes", ""),
         "",
@@ -1252,7 +1270,7 @@ def build_free_page(slug_key: str, cfg: dict) -> str:
     title = cfg["title"][:75]
     desc = cfg["meta_desc"]
     rows_html = "\n".join(
-        f"<tr><td><a href=\"/providers/{slug(p['name'])}/\"><strong>{esc(p['name'])}</strong></a></td>"
+        f"<tr><td><a href=\"/{provider_slug(p)}/\"><strong>{esc(p['name'])}</strong></a></td>"
         f"<td>{esc(p['free_type'])}</td><td>{esc(s['name'])}</td>"
         f"<td>{esc(', '.join(s.get('capabilities', [])))}</td><td>{esc(s.get('isolation', 'Unknown'))}</td>"
         f"<td>{esc(s.get('vcpu', '—'))} / {esc(s.get('ram', '—'))}</td>"
@@ -1268,7 +1286,7 @@ def build_free_page(slug_key: str, cfg: dict) -> str:
         if p["name"] not in seen_p:
             seen_p.add(p["name"])
             top_takeaways.append(
-                f"<li><strong><a href='/providers/{slug(p['name'])}/'>{esc(p['name'])}</a>:</strong> "
+                f"<li><strong><a href='/{provider_slug(p)}/'>{esc(p['name'])}</a>:</strong> "
                 f"{esc(p['free_type'])} ({esc(card_label(p))}) — {esc(s.get('allowance', '—'))} ({esc(s.get('isolation', 'Unknown'))})</li>"
             )
             if len(top_takeaways) >= 5:
@@ -1364,7 +1382,7 @@ def build_free_md(slug_key: str, cfg: dict) -> str:
     ]
     for p, s in matched:
         lines.append(
-            f"| [{p['name']}]({WEBSITE}/providers/{slug(p['name'])}/) | {p['free_type']} | "
+            f"| [{p['name']}]({WEBSITE}/{provider_slug(p)}/) | {p['free_type']} | "
             f"{s['name']} | {', '.join(s.get('capabilities', []))} | {s.get('isolation', 'Unknown')} | "
             f"{s.get('allowance', '—')} | {s.get('max_session', 'Not published')} | "
             f"{s.get('concurrency', 'Not published')} | {card_label(p)} |"
@@ -1396,7 +1414,7 @@ def build_llms() -> str:
         s_names = ", ".join(s["name"] for s in p.get("sandboxes", []))
         allowance = p["sandboxes"][0]["allowance"] if p.get("sandboxes") else p["free_type"]
         lines.append(
-            f"- [{p['name']}]({WEBSITE}/providers/{slug(p['name'])}/index.md): "
+            f"- [{p['name']}]({WEBSITE}/{provider_slug(p)}/index.md): "
             f"{p.get('provider_kind', 'turnkey_sandbox')} | {p['free_type']} | {card_label(p)} | "
             f"caps={','.join(p.get('capabilities', []))} | primitives={','.join(p.get('agent_primitives', []))} | {allowance} ({s_names})"
         )
@@ -1486,7 +1504,7 @@ def build_v1_endpoints(dist: Path) -> None:
                 created_ts = int(datetime.fromisoformat(v_str).replace(tzinfo=timezone.utc).timestamp())
             except ValueError:
                 created_ts = int(datetime.now(timezone.utc).timestamp())
-            sid = f"{slug(p['name'])}/{slug(s['name'])}"
+            sid = f"{provider_slug(p)}/{slug(s['name'])}"
             entries.append({
                 "id": sid,
                 "object": "sandbox_runtime",
@@ -1661,14 +1679,14 @@ def build_feed(dist: Path) -> None:
     act = active_providers()
     entries = []
     for p in act[:25]:
-        ps = slug(p["name"])
+        ps = provider_slug(p)
         sboxes = p.get("sandboxes", [])
         headline = sboxes[0]["allowance"] if sboxes else p["free_type"]
         entries.append(
             f"""  <entry>
     <title>{esc(p['name'])} — {esc(p['free_type'])} ({esc(headline)})</title>
-    <link href="{WEBSITE}/providers/{ps}/"/>
-    <id>{WEBSITE}/providers/{ps}/#{esc(p.get('verified', VERIFIED_MAX))}</id>
+    <link href="{WEBSITE}/{ps}/"/>
+    <id>{WEBSITE}/{ps}/#{esc(p.get('verified', VERIFIED_MAX))}</id>
     <updated>{esc(p.get('verified', VERIFIED_MAX))}T00:00:00Z</updated>
     <summary>{esc(p.get('notes', ''))}</summary>
   </entry>"""
@@ -1726,20 +1744,24 @@ def build_redirects() -> str:
     renames a provider, the old address must keep working for people, search
     engines and agents that hold it.
     """
-    live = {slug(p["name"]) for p in ROWS}
+    live = {provider_slug(p) for p in ROWS}
+    legacy_live = {slug(p["name"]) for p in ROWS}
     lines: list[str] = []
     seen: set[str] = set()
-    for p in active_providers():
-        new = slug(p["name"])
-        for old_name in p.get("former_names") or []:
+    for p in ROWS:
+        new = provider_slug(p)
+        old_names = [p["name"]] + (list(p.get("former_names") or []) if provider_is_active(p) else [])
+        for old_name in old_names:
             old = slug(str(old_name))
             if not old or old == new or old in live or old in seen:
                 continue
+            if old != slug(p["name"]) and old in legacy_live:
+                continue
             seen.add(old)
             lines += [
-                f"/providers/{old} /providers/{new}/ 301",
-                f"/providers/{old}/ /providers/{new}/ 301",
-                f"/providers/{old}/index.md /providers/{new}/index.md 301",
+                f"/providers/{old} /{new}/ 301",
+                f"/providers/{old}/ /{new}/ 301",
+                f"/providers/{old}/index.md /{new}/index.md 301",
                 f"/data/{old}.json /data/{new}.json 301",
             ]
     lines += [
@@ -1842,9 +1864,9 @@ def main() -> None:
     (DIST / "health").write_text(json.dumps({"status": "ok", "site": WEBSITE}) + "\n")
 
     for p in ROWS:
-        ps = slug(p["name"])
+        ps = provider_slug(p)
         (DIST / "data" / f"{ps}.json").write_text(json.dumps(p, indent=2, ensure_ascii=False) + "\n")
-        pdir = DIST / "providers" / ps
+        pdir = DIST / ps
         pdir.mkdir(parents=True, exist_ok=True)
         (pdir / "index.html").write_text(build_provider_page(p))
         (pdir / "index.md").write_text(build_provider_md(p))
@@ -1871,7 +1893,7 @@ def main() -> None:
         f"  <url><loc>{WEBSITE}/newsletter/</loc><lastmod>{VERIFIED_MAX}</lastmod></url>",
     ]
     for p in ROWS:
-        sitemap_urls.append(f"  <url><loc>{WEBSITE}/providers/{slug(p['name'])}/</loc><lastmod>{p.get('verified', VERIFIED_MAX)}</lastmod></url>")
+        sitemap_urls.append(f"  <url><loc>{WEBSITE}/{provider_slug(p)}/</loc><lastmod>{p.get('verified', VERIFIED_MAX)}</lastmod></url>")
     for s in sorted(FREE_PAGES_CONFIG):
         sitemap_urls.append(f"  <url><loc>{WEBSITE}/{s}/</loc><lastmod>{VERIFIED_MAX}</lastmod></url>")
 

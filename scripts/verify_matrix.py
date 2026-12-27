@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 
-from build import DATA_VERSION, FREE_PAGES_CONFIG, ROWS, WEBSITE, slug
+from build import DATA_VERSION, FREE_PAGES_CONFIG, ROWS, WEBSITE, provider_slug, slug
 from core.catalog_schema import AGENT_PRIMITIVES, CANONICAL_FREE_TYPES, ISOLATION_TYPES, PROVIDER_KINDS, PROVIDER_STATUSES, SANDBOX_CAPABILITIES
 
 ALLOWED_MISSING_DIST = {"/api/subscribe"}
@@ -154,7 +154,7 @@ def verify_matrix() -> None:
         errors.append("Homepage Dataset JSON-LD missing")
     if 'id="full-catalog"' not in index_html:
         errors.append("Homepage full catalog matrix missing")
-    if index_html.count('href="/providers/') < len(ROWS) * 2:
+    if index_html.count('-free-tier/"') < len(ROWS) * 2:
         errors.append("Homepage matrix or footer provider links incomplete")
     if not (DIST / "BingSiteAuth.xml").is_file():
         errors.append("Missing dist/BingSiteAuth.xml")
@@ -167,16 +167,28 @@ def verify_matrix() -> None:
         errors.append("Missing dist/newsletter/index.md")
     errors.extend(_collect_broken_links(news_html, "newsletter/index.html"))
 
+    redirects_txt = (DIST / "_redirects").read_text()
     for p in ROWS:
-        ps = slug(p["name"])
+        ps = provider_slug(p)
+        legacy = slug(p["name"])
         if not (DIST / "data" / f"{ps}.json").is_file():
             errors.append(f"Missing dist/data/{ps}.json")
-        p_html = (DIST / "providers" / ps / "index.html").read_text()
+        p_html_path = DIST / ps / "index.html"
+        if not p_html_path.is_file():
+            errors.append(f"Missing dist/{ps}/index.html")
+            continue
+        p_html = p_html_path.read_text()
+        if f'<link rel="canonical" href="{WEBSITE}/{ps}/">' not in p_html:
+            errors.append(f"{ps}: canonical link missing")
         if f'<meta property="og:image" content="{WEBSITE}/og-image.png">' not in p_html:
-            errors.append(f"providers/{ps}: missing og:image")
+            errors.append(f"{ps}: missing og:image")
         if 'application/ld+json' not in p_html or '"@type": "FAQPage"' not in p_html:
-            errors.append(f"providers/{ps}: missing FAQPage JSON-LD")
-        errors.extend(_collect_broken_links(p_html, f"providers/{ps}"))
+            errors.append(f"{ps}: missing FAQPage JSON-LD")
+        if legacy != ps:
+            for old_path in (f"/providers/{legacy}", f"/providers/{legacy}/", f"/providers/{legacy}/index.md"):
+                if old_path not in redirects_txt:
+                    errors.append(f"{ps}: missing legacy redirect for {old_path}")
+        errors.extend(_collect_broken_links(p_html, ps))
 
     print(f"\n{'SLUG':<32} {'RUNTIMES':<12} {'TITLE LEN':<10}")
     print("-" * 56)

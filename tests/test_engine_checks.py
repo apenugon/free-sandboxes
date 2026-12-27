@@ -370,11 +370,20 @@ class FormerAddressesRedirect(unittest.TestCase):
         ]
         with mock.patch.object(build, "ROWS", rows):
             out = build.build_redirects()
-        self.assertIn("/providers/go/ /providers/runtime/ 301", out)
-        self.assertIn("/providers/go/index.md /providers/runtime/index.md 301", out)
-        self.assertIn("/data/go.json /data/runtime.json 301", out)
-        # An address that a listed provider uses is never redirected away.
-        self.assertNotIn("/providers/runtime/ /providers/briq/", out)
+        self.assertIn("/providers/go/ /runtime-free-tier/ 301", out)
+        self.assertIn("/providers/go/index.md /runtime-free-tier/index.md 301", out)
+        self.assertIn("/data/go.json /data/runtime-free-tier.json 301", out)
+        self.assertIn("/providers/runtime/ /runtime-free-tier/ 301", out)
+        # A former name that collides with a listed provider's slug is never redirected away.
+        self.assertNotIn("/providers/runtime/ /briq-free-tier/", out)
+
+    def test_provider_slug_uses_search_name(self):
+        from build import provider_slug
+        self.assertEqual(provider_slug("DigitalOcean"), "digital-ocean-free-tier")
+        self.assertEqual(provider_slug("Linode (Akamai)"), "linode-free-tier")
+        self.assertEqual(provider_slug("Oracle Cloud (OCI)"), "oci-free-tier")
+        self.assertEqual(provider_slug("Cloudflare Workers"), "cloudflare-workers-free-tier")
+        self.assertEqual(provider_slug("InstaBox"), "instabox-free-tier")
 
     def test_build_redirects_static_aliases(self):
         from unittest import mock

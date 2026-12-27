@@ -33,7 +33,7 @@ const FALLBACK_EXEC_GUIDANCE = {
 
 function fileTypeFor(pathname) {
   if (pathname === "/llms.txt" || pathname === "/llms-full.txt") return "llms";
-  if (pathname === "/index.md" || /^\/(?:providers\/[^/]+|free-[^/]+|newsletter)\/index\.md$/.test(pathname)) return "markdown";
+  if (pathname === "/index.md" || /^\/(?:providers\/[^/]+|free-[^/]+|[a-z0-9-]+-free-tier|newsletter)\/index\.md$/.test(pathname)) return "markdown";
   if (pathname.startsWith("/data/") && pathname.endsWith(".json")) return "json";
   if (pathname === "/skill.md" || pathname === "/skill" || pathname === "/skills" || pathname.startsWith("/skills/")) return "skill";
   if (pathname === "/feed.xml" || pathname === "/changelog.json") return "feed";
@@ -175,7 +175,7 @@ export async function onRequest(context) {
   if (pathname === "/") {
     mdAssetPath = "/index.md";
   } else {
-    const subMatch = pathname.match(/^\/((?:providers\/[^/]+)|(?:free-[^/]+)|newsletter)\/?$/);
+    const subMatch = pathname.match(/^\/((?:providers\/[^/]+)|(?:free-[^/]+)|(?:[a-z0-9-]+-free-tier)|newsletter)\/?$/);
     if (subMatch) {
       mdAssetPath = `/${subMatch[1]}/index.md`;
     }
