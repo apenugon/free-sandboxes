@@ -378,6 +378,14 @@ FREE_PAGES_CONFIG = {
         "filter_sb": lambda p, s: True,
         "snippet_kind": "compute",
     },
+    "free-tier-sandboxes": {
+        "h1": "Free Tier Sandboxes — Every Verified $0 Cloud Sandbox Free Tier",
+        "title": "Free Tier Sandboxes — $0 Cloud Sandbox Free Tiers Compared (2026)",
+        "meta_desc": "Every verified cloud sandbox free tier in one table: recurring monthly $0 tiers, one-time trial credits, time-limited trials, and promo free offers, with credit card policy noted.",
+        "filter_prov": lambda p: provider_is_active(p) and p.get("free_type") in CANONICAL_FREE_TYPES,
+        "filter_sb": lambda p, s: True,
+        "snippet_kind": "compute",
+    },
     "free-monthly-sandboxes": {
         "h1": "Monthly Free Cloud Sandboxes",
         "title": "Monthly Free Cloud Sandboxes — Recurring $0/mo Forever Tiers",
@@ -496,7 +504,7 @@ def footer_nav(verified: str, include_newsletter: bool = True) -> str:
     act = active_providers()
     slice_links = {s: cfg["h1"] for s, cfg in FREE_PAGES_CONFIG.items()}
     col1 = ["free-cloud-sandboxes", "free-turnkey-sandboxes", "free-hyperscaler-sandboxes", "free-vps-trial-sandboxes", "free-no-card-sandboxes"]
-    col2 = ["free-monthly-sandboxes", "free-trial-credit-sandboxes", "free-compute-sandboxes", "free-browser-sandboxes", "free-gpu-sandboxes"]
+    col2 = ["free-tier-sandboxes", "free-monthly-sandboxes", "free-trial-credit-sandboxes", "free-compute-sandboxes", "free-browser-sandboxes", "free-gpu-sandboxes"]
     col3 = ["free-microvm-sandboxes", "free-persistent-sandboxes", "free-mcp-sandboxes", "free-ai-agent-sandboxes"]
     col4 = ["free-python-sandboxes", "free-typescript-sandboxes"]
 
@@ -583,6 +591,7 @@ def _featured_providers(act: list[dict]) -> list[dict]:
 
 def answer_block() -> str:
     act = active_providers()
+    tiers = [p for p in act if p.get("free_type") in CANONICAL_FREE_TYPES]
     monthly = [p for p in act if p.get("free_type") == "Monthly free"]
     trials = [p for p in act if p.get("free_type") in ("Trial credits", "Time-limited trial")]
     nocard = [p for p in act if not p.get("card_required")]
@@ -609,6 +618,7 @@ def answer_block() -> str:
     <tbody>{rows_html}</tbody>
   </table></div>
   <div class="pill-row">
+    <a class="pill-link" href="/free-tier-sandboxes/">Free Tiers ({len(tiers)})</a>
     <a class="pill-link" href="/free-no-card-sandboxes/">No Credit Card ({len(nocard)})</a>
     <a class="pill-link" href="/free-monthly-sandboxes/">Monthly Free ({len(monthly)})</a>
     <a class="pill-link" href="/free-compute-sandboxes/">Compute ({len(computes)})</a>
@@ -1744,7 +1754,13 @@ def build_redirects() -> str:
         "/providers / 301",
         "/providers/ / 301",
     ]
-    return "\n".join(lines) + "\n"
+    slice_aliases = {
+        "/free-tier": "/free-tier-sandboxes/",
+        "/free-tier/": "/free-tier-sandboxes/",
+    }
+    for old, new in slice_aliases.items():
+        lines.append(f"{old} {new} 301")
+    return "\n".join(lines) + ("\n" if lines else "")
 
 
 def build_readme() -> str:
