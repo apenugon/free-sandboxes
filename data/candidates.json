@@ -378,7 +378,7 @@
     "source": "github_search",
     "discovered_on": "2026-12-25",
     "status": "pending",
-    "evaluated_on": "2026-12-27",
+    "evaluated_on": "2026-12-28",
     "summary": "web acquisition failed (AGENT_TIMEOUT): "
   },
   {
@@ -390,5 +390,25 @@
     "status": "promoted",
     "evaluated_on": "2026-12-26",
     "summary": "AgentsChat provides a one-time 200 credit trial for local agents, but dedicated cloud host sandboxes require a paid VIP membership starting at $4.99/month."
+  },
+  {
+    "name": "crablet-sdk",
+    "url": "https://crablet.dev",
+    "docs_url": "https://crablet.dev",
+    "source": "github_search",
+    "discovered_on": "2026-12-28",
+    "status": "rejected",
+    "evaluated_on": "2026-12-28",
+    "summary": "Crablet is currently pre-launch and waitlist-only with no public pricing, free-tier allowance, or sign-ups currently open."
+  },
+  {
+    "name": "tenki-sdk-es",
+    "url": "https://luxor.ai/docs/sandbox/sdk",
+    "docs_url": "https://luxor.ai/docs/sandbox/sdk",
+    "source": "github_search",
+    "discovered_on": "2026-12-28",
+    "status": "promoted",
+    "evaluated_on": "2026-12-28",
+    "summary": "Luxor Sandbox offers programmable Firecracker microVM sandboxes supporting up to 16 vCPUs and 64 GiB RAM, with a $100 free credit allowance upon adding a payment method."
   }
 ]
