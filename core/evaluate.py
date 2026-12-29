@@ -3,7 +3,7 @@
 Flow per entity:
   1. Acquire (Feed -> llms.txt/.md -> Antigravity Cloud Client)
   2. Unchanged docs_sha256 fast-path (existing active providers only)
-  3. Decide via Gemini Decisions API (gemini-decision-1, zero output tokens)
+  3. Decide via Gemini Decisions API (gemini-decision-2 first, gemini-decision-1 fallback; zero output tokens)
      -> Escalates ambiguous docs to Antigravity Cloud Client (antigravity-preview-09-2026)
   4. Extract structured specs via gemini-3.5-flash-lite cascade
   5. Apply Write Gate (candidate promotion/rejection; 2-strike deprecation corroboration; shrink guard)
@@ -486,7 +486,7 @@ def evaluate_entity(
     trace_id: Optional[str] = None,
     is_new_candidate: bool = False,
 ) -> Dict[str, Any]:
-    """Unified Stage 2 pipeline: Acquire -> Unchanged-Hash Skip -> Decide (gemini-decision-1) -> Extract -> Write Gate."""
+    """Unified Stage 2 pipeline: Acquire -> Unchanged-Hash Skip -> Decide (gemini-decision-2 then gemini-decision-1) -> Extract -> Write Gate."""
     today = today or date.today().isoformat()
     pname = provider.get("name", "Unknown")
     route = resolve_route(provider)
