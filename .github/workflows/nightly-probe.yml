@@ -3,7 +3,7 @@ name: nightly-probe
 on:
   workflow_dispatch:
   schedule:
-    - cron: "47 3 * * *"   # 09:17 IST; third in the staggered fleet window
+    - cron: "15 3 * * *"   # 08:45 IST; fleet shares one Gemini key — staggered ~3h apart
 
 jobs:
   probe-and-deploy:
