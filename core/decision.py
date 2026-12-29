@@ -1,4 +1,4 @@
-"""Gemini Decisions API client (gemini-decision-1) for fast, zero-output-token closed-set triage."""
+"""Gemini Decisions API client (gemini-decision-2, then gemini-decision-1) for fast, zero-output-token closed-set triage."""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ import urllib.request
 
 from core.model import get_api_key
 
-DECISION_MODEL = "gemini-decision-1"
-DECISION_MODELS = [DECISION_MODEL, "gemini-decision-2"]
+DECISION_MODEL = "gemini-decision-2"
+DECISION_MODELS = [DECISION_MODEL, "gemini-decision-1"]
 DECISIONS_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
 _DEC_LOCK = threading.Lock()
 _NEXT_DEC_AT = 0.0

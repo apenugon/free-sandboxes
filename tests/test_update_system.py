@@ -75,6 +75,10 @@ class TestCatalogSchema(unittest.TestCase):
 
 
 class TestDecisionAndPipeline(unittest.TestCase):
+    def test_decision_model_prefers_decision_2(self):
+        from core import decision
+        self.assertEqual(decision.DECISION_MODELS, ["gemini-decision-2", "gemini-decision-1"])
+
     def test_decision_parsers(self):
         resp = {
             "answers": {

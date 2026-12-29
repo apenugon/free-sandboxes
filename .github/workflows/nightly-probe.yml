@@ -3,7 +3,7 @@ name: nightly-probe
 on:
   workflow_dispatch:
   schedule:
-    - cron: "47 3 * * *"   # 09:17 IST
+    - cron: "47 3 * * *"   # 09:17 IST; third in the staggered fleet window
 
 jobs:
   probe-and-deploy:
