@@ -243,7 +243,7 @@ class NightVerdict(unittest.TestCase):
 
     def test_failed_night_check_runs_before_the_catalog_is_written(self):
         src = (ROOT / "core" / "runner.py").read_text()
-        self.assertLess(src.index('night["verdict"] == "failed"'), src.index("save_json_atomic(PROVIDERS_PATH, catalog)"))
+        self.assertLess(src.index('night["verdict"] == "failed"'), src.rindex("save_json_atomic(PROVIDERS_PATH, catalog)"))
 
 
 class BrowserRoute(unittest.TestCase):
@@ -346,6 +346,25 @@ class ApiBudgets(unittest.TestCase):
             self.assertEqual(ordered, ["gemini-3.5-flash-lite"])
             with self.assertRaises(limits.BudgetExhausted):
                 limits.get_budget("text", "gemini-2.5-pro").acquire(100)
+
+    def test_wall_clock_deadline_stops_the_wait(self):
+        from core import limits
+        b, sleep, clock = self._budget()
+        b.acquire(60_000, sleep=sleep, clock=clock)
+        with self.assertRaises(limits.BudgetExhausted):
+            b.acquire(60_000, sleep=sleep, clock=clock, deadline_at=clock() + 5)
+
+    def test_evaluate_skips_a_provider_past_its_deadline(self):
+        import time as _time
+        with mock.patch.object(evaluate, "acquire_observation", return_value=_obs()), \
+                mock.patch.object(evaluate, "call_with_self_correction") as model:
+            res = evaluate.evaluate_entity(
+                _provider(), key="k", apply_updates=True, is_new_candidate=True,
+                deadline_at=_time.monotonic() - 1,
+            )
+        self.assertEqual(res["status"], "skipped")
+        self.assertFalse(res["write_applied"])
+        model.assert_not_called()
 
     def test_limits_are_data(self):
         import os

@@ -38,6 +38,7 @@ def query_decisions(
     questions: Dict[str, Dict[str, Any]],
     key: Optional[str] = None,
     timeout: int = 30,
+    deadline_at: Optional[float] = None,
 ) -> Optional[Dict[str, Any]]:
     """Call Gemini Decisions API once over shared input_text for closed-set questions.
 
@@ -51,6 +52,8 @@ def query_decisions(
 
     est_tokens = estimate_tokens(input_text[:60000]) + estimate_tokens(json.dumps(questions))
     for attempt in range(3):
+        if deadline_at is not None and time.monotonic() >= deadline_at:
+            return None
         # Each decision model has its own quota: use the one with room now.
         dec_model = order_by_room("decision", DECISION_MODELS, est_tokens)[attempt % len(DECISION_MODELS)]
         budget = get_budget("decision", dec_model)
@@ -60,9 +63,11 @@ def query_decisions(
             "questions": questions,
         }).encode("utf-8")
         try:
-            budget.acquire(est_tokens)
+            budget.acquire(est_tokens, deadline_at=deadline_at)
         except BudgetExhausted:
             continue
+        if deadline_at is not None and time.monotonic() >= deadline_at:
+            return None
         req = urllib.request.Request(
             f"{DECISIONS_URL}?key={api_key}",
             data=payload,
