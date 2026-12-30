@@ -11,13 +11,15 @@ Flow per entity:
 
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import date
 import json
+import os
 from pathlib import Path
 import threading
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from core.catalog_schema import (
     AGENT_PRIMITIVES,
@@ -51,15 +53,21 @@ from core.contracts import (
 )
 from core.decision import parse_choice_top, parse_noul_prob, query_decisions
 from core.intake import (
+    CHROME_TIMEOUT_S,
     acquire_observation,
     fetch_web_route_antigravity,
     normalize_sandbox_key,
     resolve_route,
 )
-from core.model import call_with_self_correction, get_api_key
+from core.model import DeadlineReached, call_with_self_correction, get_api_key
 from core.telemetry import classify_http_status, tracer
 
 ALLOWED_FREE_TYPES = set(CANONICAL_FREE_TYPES)
+# Wall-clock cap for one provider's whole evaluation (acquire -> decide ->
+# Chrome -> extract): a provider that cannot finish in this window is skipped
+# for tonight and, because the queue is ordered oldest-verified-first, starts
+# again at the head of the next run.
+PROVIDER_TIMEOUT_S = max(10.0, float(os.environ.get("EVALUATE_PROVIDER_TIMEOUT_S", "900")))
 
 VERIFIER_SCHEMA = {
     "type": "OBJECT",
@@ -150,10 +158,17 @@ def validate_verification_output(data: dict) -> Optional[str]:
     return None
 
 
-def run_decision_gate(provider: Dict[str, Any], obs: Dict[str, Any], key: Optional[str]) -> Dict[str, Any]:
+def run_decision_gate(
+    provider: Dict[str, Any],
+    obs: Dict[str, Any],
+    key: Optional[str],
+    deadline_at: Optional[float] = None,
+) -> Dict[str, Any]:
     """Run zero-output-token Gemini Decisions API triage over acquired docs_text."""
     docs = (obs.get("docs_text") or "").strip()
     if not key or not docs:
+        return {"available": False}
+    if deadline_at is not None and time.monotonic() >= deadline_at:
         return {"available": False}
     pname = provider.get("name", "Unknown")
     questions = {
@@ -193,7 +208,7 @@ def run_decision_gate(provider: Dict[str, Any], obs: Dict[str, Any], key: Option
             },
         },
     }
-    resp = query_decisions(f"PROVIDER: {pname}\nURL: {provider.get('url', '')}\n\n{docs}", questions, key=key)
+    resp = query_decisions(f"PROVIDER: {pname}\nURL: {provider.get('url', '')}\n\n{docs}", questions, key=key, deadline_at=deadline_at)
     if not resp:
         return {"available": False}
     ft_choice, _ = parse_choice_top(resp, "free_type")
@@ -478,6 +493,26 @@ def apply_write_gate(
     return outcome
 
 
+def _skipped_result(provider: Dict[str, Any], route: str, acq_mode: str, started: float, stage: str) -> Dict[str, Any]:
+    """A provider the wall-clock budget reached before it could be verified."""
+    return {
+        "provider": provider.get("name", "Unknown"),
+        "route": route,
+        "acquisition_mode": acq_mode,
+        "ok": False,
+        "status": "skipped",
+        "is_free_active": None,
+        "summary": f"Evaluate wall-clock budget reached before {stage}; left for the next run.",
+        "duration_s": round(time.time() - started, 2),
+        "write_applied": False,
+        "review_required": False,
+        "review_reason": "",
+        "sandboxes_before": len(provider.get("sandboxes") or []),
+        "sandboxes_after": len(provider.get("sandboxes") or []),
+        "renamed_from": "",
+    }
+
+
 def evaluate_entity(
     provider: Dict[str, Any],
     key: Optional[str] = None,
@@ -485,14 +520,30 @@ def evaluate_entity(
     today: Optional[str] = None,
     trace_id: Optional[str] = None,
     is_new_candidate: bool = False,
+    deadline_at: Optional[float] = None,
 ) -> Dict[str, Any]:
-    """Unified Stage 2 pipeline: Acquire -> Unchanged-Hash Skip -> Decide (gemini-decision-2 then gemini-decision-1) -> Extract -> Write Gate."""
+    """Unified Stage 2 pipeline: Acquire -> Unchanged-Hash Skip -> Decide (gemini-decision-2 then gemini-decision-1) -> Extract -> Write Gate.
+
+    `deadline_at` (a time.monotonic() instant) bounds the work this provider may
+    start: once it is spent the provider returns a "skipped" result without
+    mutating the catalog, so the stage can stop and the night still publishes.
+    """
     today = today or date.today().isoformat()
     pname = provider.get("name", "Unknown")
     route = resolve_route(provider)
     t0 = time.time()
+    provider_deadline = time.monotonic() + PROVIDER_TIMEOUT_S
+    deadline_at = provider_deadline if deadline_at is None else min(deadline_at, provider_deadline)
 
-    obs = acquire_observation(provider, gemini_key=key)
+    def _budget_spent() -> bool:
+        return deadline_at is not None and time.monotonic() >= deadline_at
+
+    def _chrome_timeout() -> int:
+        if deadline_at is None:
+            return CHROME_TIMEOUT_S
+        return max(30, min(CHROME_TIMEOUT_S, int(deadline_at - time.monotonic()) + 30))
+
+    obs = acquire_observation(provider, gemini_key=key, deadline_at=deadline_at)
     acq_mode = (obs.get("agent_meta") or {}).get("acquisition_mode") or obs.get("route", route)
 
     # Fast-path for unchanged active existing providers
@@ -529,6 +580,9 @@ def evaluate_entity(
             "renamed_from": "",
         }
 
+    if _budget_spent():
+        return _skipped_result(provider, route, acq_mode, t0, "the decision gate")
+
     dec: Dict[str, Any] = {"available": False}
 
     def _reason(cur_obs: Dict[str, Any], cur_dec: Dict[str, Any]) -> Dict[str, Any]:
@@ -538,71 +592,87 @@ def evaluate_entity(
             VERIFIER_SCHEMA,
             validate_verification_output,
             key=key,
+            deadline_at=deadline_at,
         )
 
-    if not obs.get("ok"):
-        verdict = {
-            "status": "inconclusive",
-            "is_free_active": None,
-            "sandboxes": [],
-            "summary": f"{route} acquisition failed ({obs.get('error_code')}): {obs.get('docs_text', '')[:160]}",
-        }
-    else:
-        dec = run_decision_gate(provider, obs, key=key)
-        p_pricing = dec.get("p_pricing")
-        p_free = dec.get("p_free")
-        p_cloud = dec.get("p_cloud")
-
-        # Escalate to Antigravity Cloud Client if Decisions API detects missing pricing or uncertain eligibility
-        need_chrome = (
-            acq_mode == "llms_md"
-            and dec.get("available")
-            and key
-            and (
-                (p_pricing is not None and p_pricing < 0.65)
-                or (p_free is not None and 0.25 < p_free < 0.80)
-            )
-        )
-        if need_chrome:
-            chrome_obs = fetch_web_route_antigravity(provider, gemini_key=key)
-            if chrome_obs.get("ok"):
-                acq_mode = "llms_then_chrome"
-                obs = chrome_obs
-                dec = run_decision_gate(provider, obs, key=key)
-                p_free = dec.get("p_free")
-                p_cloud = dec.get("p_cloud")
-
-        # High-confidence non-free rejection from Decisions API saves generative extraction
-        if dec.get("available") and ((p_cloud is not None and p_cloud <= 0.25) or (p_free is not None and p_free <= 0.20)):
+    try:
+        if not obs.get("ok"):
             verdict = {
-                "status": "deprecated",
-                "is_free_active": False,
-                "payment_method_required": bool((dec.get("p_card") or 0) >= 0.5),
+                "status": "inconclusive",
+                "is_free_active": None,
                 "sandboxes": [],
-                "summary": f"Decision gate rejected $0 free eligibility (p_free={p_free}, p_cloud={p_cloud}).",
+                "summary": f"{route} acquisition failed ({obs.get('error_code')}): {obs.get('docs_text', '')[:160]}",
             }
         else:
-            verdict = _reason(obs, dec)
-            # Fallback Chrome escalation if generative extractor still says inconclusive (never on API errors)
-            if (
+            dec = run_decision_gate(provider, obs, key=key, deadline_at=deadline_at)
+            if _budget_spent():
+                return _skipped_result(provider, route, acq_mode, t0, "the Chrome escalation")
+            p_pricing = dec.get("p_pricing")
+            p_free = dec.get("p_free")
+            p_cloud = dec.get("p_cloud")
+
+            # Escalate to Antigravity Cloud Client if Decisions API detects missing pricing or uncertain eligibility
+            need_chrome = (
                 acq_mode == "llms_md"
-                and verdict.get("status") == "inconclusive"
-                and not verdict.get("_model_failed")
+                and dec.get("available")
                 and key
-            ):
-                chrome_obs = fetch_web_route_antigravity(provider, gemini_key=key)
-                acq_mode = "llms_then_chrome"
-                obs = chrome_obs
+                and (
+                    (p_pricing is not None and p_pricing < 0.65)
+                    or (p_free is not None and 0.25 < p_free < 0.80)
+                )
+            )
+            if need_chrome:
+                chrome_obs = fetch_web_route_antigravity(provider, gemini_key=key, timeout=_chrome_timeout(), deadline_at=deadline_at)
+                if _budget_spent():
+                    return _skipped_result(provider, route, acq_mode, t0, "the Chrome escalation")
                 if chrome_obs.get("ok"):
-                    dec = run_decision_gate(provider, obs, key=key)
-                    verdict = _reason(chrome_obs, dec)
-                else:
-                    verdict = {
-                        "status": "inconclusive",
-                        "is_free_active": None,
-                        "sandboxes": [],
-                        "summary": f"llms.txt inconclusive & Chrome fallback failed ({chrome_obs.get('error_code')})",
-                    }
+                    acq_mode = "llms_then_chrome"
+                    obs = chrome_obs
+                    dec = run_decision_gate(provider, obs, key=key, deadline_at=deadline_at)
+                    p_free = dec.get("p_free")
+                    p_cloud = dec.get("p_cloud")
+
+            # High-confidence non-free rejection from Decisions API saves generative extraction
+            if dec.get("available") and ((p_cloud is not None and p_cloud <= 0.25) or (p_free is not None and p_free <= 0.20)):
+                verdict = {
+                    "status": "deprecated",
+                    "is_free_active": False,
+                    "payment_method_required": bool((dec.get("p_card") or 0) >= 0.5),
+                    "sandboxes": [],
+                    "summary": f"Decision gate rejected $0 free eligibility (p_free={p_free}, p_cloud={p_cloud}).",
+                }
+            else:
+                if _budget_spent():
+                    return _skipped_result(provider, route, acq_mode, t0, "the extraction step")
+                verdict = _reason(obs, dec)
+                if verdict.get("status") == "inconclusive" and _budget_spent():
+                    return _skipped_result(provider, route, acq_mode, t0, "the extraction step")
+                # Fallback Chrome escalation if generative extractor still says inconclusive (never on API errors)
+                if (
+                    acq_mode == "llms_md"
+                    and verdict.get("status") == "inconclusive"
+                    and not verdict.get("_model_failed")
+                    and key
+                ):
+                    chrome_obs = fetch_web_route_antigravity(provider, gemini_key=key, timeout=_chrome_timeout(), deadline_at=deadline_at)
+                    if _budget_spent():
+                        return _skipped_result(provider, route, acq_mode, t0, "the Chrome fallback")
+                    acq_mode = "llms_then_chrome"
+                    obs = chrome_obs
+                    if chrome_obs.get("ok"):
+                        dec = run_decision_gate(provider, obs, key=key, deadline_at=deadline_at)
+                        if _budget_spent():
+                            return _skipped_result(provider, route, acq_mode, t0, "the extraction step")
+                        verdict = _reason(chrome_obs, dec)
+                    else:
+                        verdict = {
+                            "status": "inconclusive",
+                            "is_free_active": None,
+                            "sandboxes": [],
+                            "summary": f"llms.txt inconclusive & Chrome fallback failed ({chrome_obs.get('error_code')})",
+                        }
+    except DeadlineReached:
+        return _skipped_result(provider, route, acq_mode, t0, "the extraction step")
 
     gate = apply_write_gate(provider, obs, verdict, today=today, apply_updates=apply_updates)
     duration_s = round(time.time() - t0, 2)
@@ -641,7 +711,6 @@ def evaluate_entity(
         "error_code": obs.get("error_code"),
         "agent_meta": {k: v for k, v in (obs.get("agent_meta") or {}).items() if k in ("acquisition_mode", "attempts", "partial", "steps")},
         **gate,
-        "provider": provider.get("name", pname),
     }
 
 
@@ -729,8 +798,15 @@ def evaluate_all(
     trace_id: Optional[str] = None,
     candidates_path: Optional[Path] = None,
     include_candidates: bool = True,
+    budget_s: Optional[float] = None,
+    on_progress: Optional[Callable[[], None]] = None,
 ) -> tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """Evaluate existing providers AND pending candidates through one unified Stage 2 pipeline."""
+    """Evaluate existing providers AND pending candidates through one unified Stage 2 pipeline.
+
+    `budget_s` is an optional wall-clock budget for the whole stage: no new
+    provider starts once it is spent, providers already in flight finish, and
+    the call returns the partial results so the rest of the night still ships.
+    """
     today = date.today().isoformat()
     key = get_api_key()
     root = Path(__file__).resolve().parent.parent
@@ -784,25 +860,38 @@ def evaluate_all(
     if limit:
         existing_targets = existing_targets[:limit]
 
+    # Least recently verified first, so a budgeted run that cannot finish the
+    # whole catalog tonight rotates through it instead of re-auditing the same head.
+    existing_targets.sort(key=lambda p: str(p.get("verified") or ""))
+
     results: List[Dict[str, Any]] = []
     promoted: List[Dict[str, Any]] = []
     lock = threading.Lock()
+    eval_t0 = time.monotonic()
 
     def _run_existing(prov: Dict[str, Any]) -> Dict[str, Any]:
-        res = evaluate_entity(prov, key=key, apply_updates=apply_updates, today=today, trace_id=trace_id, is_new_candidate=False)
+        with lock:
+            print(f"  [{time.monotonic() - eval_t0:6.1f}s] START existing {prov.get('name', '?')}", flush=True)
+        res = evaluate_entity(prov, key=key, apply_updates=apply_updates, today=today, trace_id=trace_id, is_new_candidate=False, deadline_at=deadline)
         with lock:
             print(
-                f"  [{res['route'].upper()}:{res['acquisition_mode']}] {res['provider']} -> "
-                f"{res['status'].upper()} ({res['sandboxes_before']}->{res['sandboxes_after']} runtimes, {res['duration_s']}s)"
+                f"  [{time.monotonic() - eval_t0:6.1f}s] {res['route'].upper()}:{res['acquisition_mode']} {res['provider']} -> "
+                f"{res['status'].upper()} ({res['sandboxes_before']}->{res['sandboxes_after']} runtimes, {res['duration_s']}s)",
+                flush=True,
             )
             if res["review_required"]:
-                print(f"    [WRITE GATE] {res['review_reason']}")
+                print(f"    [WRITE GATE] {res['review_reason']}", flush=True)
         return res
 
     def _run_candidate(pair: tuple[dict, dict]) -> Dict[str, Any]:
         item, stub = pair
-        res = evaluate_entity(stub, key=key, apply_updates=True, today=today, trace_id=trace_id, is_new_candidate=True)
         with lock:
+            print(f"  [{time.monotonic() - eval_t0:6.1f}s] START candidate {stub.get('name', '?')}", flush=True)
+        res = evaluate_entity(stub, key=key, apply_updates=True, today=today, trace_id=trace_id, is_new_candidate=True, deadline_at=deadline)
+        with lock:
+            if res.get("status") == "skipped":
+                print(f"  [CANDIDATE:SKIPPED] {stub.get('name')} -> {res.get('summary', 'budget reached')}", flush=True)
+                return res
             dup_of = next(
                 (p.get("name") for p in catalog_data.get("providers", []) if name_key(p.get("name")) == name_key(stub.get("name"))),
                 None,
@@ -811,11 +900,11 @@ def evaluate_all(
                 item["status"] = "rejected"
                 item["evaluated_on"] = today
                 item["summary"] = f"Duplicate of {dup_of}, which is already in the catalog."
-                print(f"  [CANDIDATE:REJECTED] {item.get('name')} -> duplicate of {dup_of}")
+                print(f"  [CANDIDATE:REJECTED] {item.get('name')} -> duplicate of {dup_of}", flush=True)
             elif res.get("write_applied") and stub.get("sandboxes") and looks_provisional_name(stub.get("name")):
                 item["evaluated_on"] = today
                 item["summary"] = "Held: no product name could be read from the provider's own page."
-                print(f"  [CANDIDATE:PENDING] {item.get('name')} -> no product name found")
+                print(f"  [CANDIDATE:PENDING] {item.get('name')} -> no product name found", flush=True)
             elif res.get("write_applied") and stub.get("sandboxes"):
                 item["status"] = "promoted"
                 item["evaluated_on"] = today
@@ -823,24 +912,57 @@ def evaluate_all(
                 if apply_updates:
                     catalog_data["providers"].append(stub)
                 promoted.append(stub)
-                print(f"  [CANDIDATE:PROMOTED] {stub['name']} -> {len(stub['sandboxes'])} runtimes ({res['duration_s']}s)")
+                print(f"  [CANDIDATE:PROMOTED] {stub['name']} -> {len(stub['sandboxes'])} runtimes ({res['duration_s']}s)", flush=True)
             elif res.get("is_free_active") is False or res.get("status") == "deprecated":
                 item["status"] = "rejected"
                 item["evaluated_on"] = today
                 item["summary"] = res["summary"]
-                print(f"  [CANDIDATE:REJECTED] {stub['name']} -> {res['summary'][:100]}")
+                print(f"  [CANDIDATE:REJECTED] {stub['name']} -> {res['summary'][:100]}", flush=True)
             else:
                 item["evaluated_on"] = today
                 item["summary"] = res["summary"]
-                print(f"  [CANDIDATE:PENDING] {stub['name']} -> {res['status']}")
+                print(f"  [CANDIDATE:PENDING] {stub['name']} -> {res['status']}", flush=True)
         return res
 
-    all_tasks = len(existing_targets) + len(pending_candidates)
+    tasks: deque = deque(("existing", p) for p in existing_targets)
+    tasks.extend(("candidate", pair) for pair in pending_candidates)
+    all_tasks = len(tasks)
+    deadline = (time.monotonic() + budget_s) if budget_s and budget_s > 0 else None
+    in_flight: Dict[Any, str] = {}
+    budget_noted = False
     with ThreadPoolExecutor(max_workers=max(1, min(workers, all_tasks or 1))) as pool:
-        futs = [pool.submit(_run_existing, p) for p in existing_targets]
-        futs += [pool.submit(_run_candidate, pair) for pair in pending_candidates]
-        for f in as_completed(futs):
-            results.append(f.result())
+        while tasks or in_flight:
+            while tasks and len(in_flight) < max(1, min(workers, all_tasks or 1)):
+                if deadline is not None and time.monotonic() >= deadline and not budget_noted:
+                    skipped = [
+                        (item.get("name") if kind == "existing" else item[1].get("name"))
+                        for kind, item in tasks
+                    ]
+                    print(
+                        f"[budget] Evaluate wall-clock budget of {budget_s:.0f}s reached; "
+                        f"{len(skipped)} provider(s) not started tonight and left for the next run "
+                        f"(waiting for {len(in_flight)} in-flight to finish).",
+                        flush=True,
+                    )
+                    tasks.clear()
+                    budget_noted = True
+                    break
+                kind, item = tasks.popleft()
+                fut = pool.submit(
+                    _run_existing if kind == "existing" else _run_candidate, item
+                )
+                in_flight[fut] = item.get("name") if kind == "existing" else item[1].get("name", "?")
+            if not in_flight:
+                break
+            done, _ = wait(list(in_flight), return_when=FIRST_COMPLETED)
+            for fut in done:
+                in_flight.pop(fut, None)
+                results.append(fut.result())
+                if on_progress is not None:
+                    try:
+                        on_progress()
+                    except Exception as exc:  # a snapshot never stops the stage
+                        print(f"  [persist] progress snapshot skipped: {exc}", flush=True)
 
     if apply_updates:
         for line in retire_duplicates(catalog_data):

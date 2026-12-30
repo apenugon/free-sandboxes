@@ -74,6 +74,13 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--force-all", action="store_true", help="Force re-evaluation even if verified today")
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument(
+        "--evaluate-budget-s",
+        type=float,
+        default=float(os.environ["EVALUATE_BUDGET_S"]) if os.environ.get("EVALUATE_BUDGET_S") else None,
+        help="Wall-clock budget in seconds for the Evaluate stage (also read from EVALUATE_BUDGET_S). "
+             "Providers not started before the deadline are left for the next run; probes and publish still run.",
+    )
     args = parser.parse_args()
 
     if not (args.discover or args.evaluate or args.publish or args.all or args.route or args.provider):
@@ -124,6 +131,21 @@ def main() -> None:
 
         if run_evaluate:
             print("\n--- Stage 2: Evaluate (Unified New + Existing Pipeline) ---")
+
+            def _snapshot_catalog() -> None:
+                # Written after every finished provider so a hard kill at the
+                # stage's wall-clock cap still leaves tonight's work on disk.
+                if not args.apply:
+                    return
+                active_dates = [
+                    p.get("verified", "")
+                    for p in catalog.get("providers", [])
+                    if p.get("verified") and not p.get("dead") and p.get("status") != "deprecated"
+                ]
+                if active_dates:
+                    catalog["verified"] = max(active_dates)
+                save_json_atomic(PROVIDERS_PATH, catalog)
+
             results, promoted = evaluate_all(
                 catalog,
                 route_filter=args.route,
@@ -133,6 +155,8 @@ def main() -> None:
                 force_all=args.force_all,
                 workers=args.workers,
                 trace_id=trace_id,
+                budget_s=args.evaluate_budget_s,
+                on_progress=_snapshot_catalog,
             )
 
         active_c = sum(1 for r in results if r["status"] == "active")
