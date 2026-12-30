@@ -98,6 +98,14 @@ jobs:
             exit 0
           fi
           npx --yes wrangler@4 pages deploy dist --project-name=free-sandboxes --branch=main --commit-dirty=true
+
+      - name: Purge Cloudflare cache
+        continue-on-error: true
+        env:
+          CLOUDFLARE_CACHE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 scripts/purge_cache.py --domain freesandboxes.com
+
       - name: "Alert on Failure (Slack and GitHub Issue)"
         if: failure()
         env:
