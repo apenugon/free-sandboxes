@@ -410,5 +410,23 @@
     "status": "promoted",
     "evaluated_on": "2026-12-28",
     "summary": "Luxor Sandbox offers programmable Firecracker microVM sandboxes supporting up to 16 vCPUs and 64 GiB RAM, with a $100 free credit allowance upon adding a payment method."
+  },
+  {
+    "name": "Homemade, every branch gets its own cloud computer",
+    "url": "https://www.homemade.dev/",
+    "docs_url": "https://www.homemade.dev/",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-30",
+    "status": "promoted",
+    "evaluated_on": "2026-12-30",
+    "summary": "Homemade provides cloud virtual machines for branches and agents with a Hobby tier offering 20 vCPU-hours per month free of charge."
+  },
+  {
+    "name": "A free browser",
+    "url": "https://www.coastedcode.com/lab",
+    "docs_url": "https://www.coastedcode.com/lab",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-30",
+    "status": "pending"
   }
 ]
