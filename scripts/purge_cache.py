@@ -26,7 +26,7 @@ import urllib.request
 
 API_BASE = "https://api.cloudflare.com/client/v4"
 DEFAULT_DOMAIN = "freesandboxes.com"
-DEFAULT_ZONE_ID = ""
+DEFAULT_ZONE_ID = "aaae8f68cd3ce4658cc49346c23f30dd"
 
 
 def warn(message: str) -> None:

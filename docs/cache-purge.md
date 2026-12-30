@@ -26,10 +26,13 @@ If `CLOUDFLARE_CACHE_PURGE_TOKEN` is empty the script falls back to
 
 ## Zone
 
-The zone id is not recorded in this repo (the id in `wrangler.toml` is the KV namespace, not a zone). The script looks it up at runtime with `GET /zones?name=freesandboxes.com` using the same token; set `CLOUDFLARE_ZONE_ID` (or pass `--zone-id`) to skip the lookup. The lookup needs Zone:Read on the token; if the purge token only has Cache Purge permission, add the zone id as the `CLOUDFLARE_ZONE_ID` repository variable.
+Zone id `aaae8f68cd3ce4658cc49346c23f30dd` is built into `scripts/purge_cache.py` as the default, so
+the token only needs Zone > Cache Purge (no Zone:Read). Override it with
+`--zone-id` or the `CLOUDFLARE_ZONE_ID` repository variable; if no id is set
+the script falls back to `GET /zones?name=freesandboxes.com` with the same token.
 
 ## Manual run
 
 ```bash
-CLOUDFLARE_CACHE_PURGE_TOKEN=... python3 scripts/purge_cache.py --domain freesandboxes.com
+CLOUDFLARE_CACHE_PURGE_TOKEN=... python3 scripts/purge_cache.py --domain freesandboxes.com --zone-id aaae8f68cd3ce4658cc49346c23f30dd
 ```
