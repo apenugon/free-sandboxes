@@ -378,7 +378,7 @@
     "source": "github_search",
     "discovered_on": "2026-12-25",
     "status": "pending",
-    "evaluated_on": "2026-12-28",
+    "evaluated_on": "2026-12-31",
     "summary": "web acquisition failed (AGENT_TIMEOUT): "
   },
   {
@@ -428,5 +428,15 @@
     "source": "hn_algolia",
     "discovered_on": "2026-12-30",
     "status": "pending"
+  },
+  {
+    "name": "chronovm",
+    "url": "https://chronovm.com",
+    "docs_url": "https://chronovm.com",
+    "source": "github_search",
+    "discovered_on": "2026-12-31",
+    "status": "promoted",
+    "evaluated_on": "2026-12-31",
+    "summary": "ChronoVM provides a high-performance Linux microVM cloud for parallel agent swarms featuring a free starter tier with $5 credit and up to 2 concurrent sandboxes."
   }
 ]

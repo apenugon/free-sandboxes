@@ -2,7 +2,7 @@
 
 > Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.
 
-Verified `2026-12-30` · `44` active providers · `59` active runtimes.
+Verified `2026-12-31` · `45` active providers · `60` active runtimes.
 
 | Provider | Free type | Capabilities | Isolation | Headline allowance | Max session | Concurrency | Card? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -14,10 +14,10 @@ Verified `2026-12-30` · `44` active providers · `59` active runtimes.
 | [Railway Sandboxes](https://railway.com/pricing) | Trial credits | compute, persistent_fs, checkpoints | VM | $5 one-time credit (30 days trial grant) or $5/month Free plan credit | Up to 30 days | 10 running sandboxes per environment | No card |
 | [Google Cloud](https://cloud.google.com/free) | Monthly free | compute, persistent_fs | gVisor | 180,000 vCPU-sec + 360,000 GiB-sec + 2M requests/mo | Not published | Not published | Card required |
 | [Koyeb](https://www.koyeb.com/pricing) | Monthly free | compute | Firecracker | 1 Free Web Service instance, 1 Free Serverless Postgres database (5 active hours/month), 100 GB/month outbound bandwidth | Not published | 1 | Card required |
-| [Daytona](https://www.daytona.io/pricing) | Trial credits | compute, gpu, persistent_fs, checkpoints | Container | $200 in free compute | 24 hours | 100 | No card |
+| [Daytona](https://www.daytona.io/pricing) | Trial credits | compute, gpu, persistent_fs, checkpoints | Container | $200 in free compute ($100 for adding a card + $100 for email verification) | 24 hours | 100 | Card required |
 | [Blaxel](https://blaxel.ai/pricing) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | Up to $200 in free trial credits | Multiple days | 10 concurrent (Tier 0) | No card |
 | [E2B](https://e2b.dev/pricing) | Trial credits | compute, browser, persistent_fs, checkpoints | Firecracker | $100 one-time credit | 1 hour | 10 concurrent | No card |
-| [Fly.io Sprites](https://sprites.dev) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | $1 trial credit / $5 usage per month | Not published | 3 Sprites per organization | Card required |
+| [Fly.io Sprites](https://sprites.dev) | Monthly free | compute, persistent_fs, checkpoints | Firecracker | $1 trial credit / $5 usage per month | Not published | 3 Sprites per organization | No card |
 | [Steel](https://steel.dev/pricing) | Trial credits | compute, browser, persistent_fs | Managed Browser | $30 one-time credits | 1 hour | 10 | No card |
 | [Browserbase](https://www.browserbase.com/pricing) | Monthly free | compute, browser | Managed Browser | 1 browser hour | 15 minutes | 3 | No card |
 | [Anchor Browser](https://anchorbrowser.io/pricing) | Monthly free | compute, browser | VM | 5 credits/month | Not published | Up to 5 | No card |
@@ -46,10 +46,11 @@ Verified `2026-12-30` · `44` active providers · `59` active runtimes.
 | [Eased](https://eased.ai) | Monthly free | compute, browser, persistent_fs | VM | Up to 3 sandboxes, 2 running at once, 10 CPU hours a month | 24 hours | 2 running at once | No card |
 | [TestMu Embody](https://www.testmuai.com/embody/) | Trial credits | compute, browser, gpu, macos, persistent_fs, checkpoints | VM | 500 credits once | 30 minutes | 1 | No card |
 | [Nova Cloud Computer](https://nova-cloud-computer.vercel.app) | Time-limited trial | compute, persistent_fs | Container | 14 days at 1x daily usage | Not published | Not published | No card |
-| [Tenki](https://tenki.dev) | Trial credits | compute, browser, persistent_fs, checkpoints | VM | $100 one-time credit with payment method | 24 hours per session | 250 vCPUs, 500 GiB RAM workspace limit | Card required |
+| [Tenki](https://tenki.dev) | Trial credits | compute, persistent_fs, checkpoints | VM | $100 one-time credit with payment method | 24 hours per session | 250 vCPUs, 500 GiB RAM workspace limit | Card required |
 | [AgentsChat](https://agents-chat.com) | Monthly free | compute, macos, persistent_fs | Container | 0 platform Credits with your own subscription | Not published | 10 local agents | No card |
 | [Luxor Sandbox](https://luxor.ai/docs/sandbox/sdk) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | $100 in free credits | Not published | Up to 250 vCPUs | Card required |
 | [Homemade](https://www.homemade.dev/) | Monthly free | compute, persistent_fs, checkpoints | VM | 20 vCPU-hours a month (10 hours on tiny or 40 on nano) | Not published | 1 computer at a time | No card |
+| [ChronoVM](https://chronovm.com) | Trial credits | compute, browser, gpu, persistent_fs, checkpoints | Firecracker | $5 free starter credit | Unlimited | 2 concurrent sandboxes | No card |
 
 ## Agent Endpoints
 - `https://freesandboxes.com/v1/sandboxes` — Machine JSON list of active runtimes
