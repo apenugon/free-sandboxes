@@ -2,7 +2,7 @@
 
 > Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.
 
-Verified `2026-12-31` · `45` active providers · `60` active runtimes.
+Verified `2027-01-01` · `45` active providers · `60` active runtimes.
 
 | Provider | Free type | Capabilities | Isolation | Headline allowance | Max session | Concurrency | Card? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Verified `2026-12-31` · `45` active providers · `60` active runtimes.
 | [Railway Sandboxes](https://railway.com/pricing) | Trial credits | compute, persistent_fs, checkpoints | VM | $5 one-time credit (30 days trial grant) or $5/month Free plan credit | Up to 30 days | 10 running sandboxes per environment | No card |
 | [Google Cloud](https://cloud.google.com/free) | Monthly free | compute, persistent_fs | gVisor | 180,000 vCPU-sec + 360,000 GiB-sec + 2M requests/mo | Not published | Not published | Card required |
 | [Koyeb](https://www.koyeb.com/pricing) | Monthly free | compute | Firecracker | 1 Free Web Service instance, 1 Free Serverless Postgres database (5 active hours/month), 100 GB/month outbound bandwidth | Not published | 1 | Card required |
-| [Daytona](https://www.daytona.io/pricing) | Trial credits | compute, gpu, persistent_fs, checkpoints | Container | $200 in free compute ($100 for adding a card + $100 for email verification) | 24 hours | 100 | Card required |
+| [Daytona](https://www.daytona.io/pricing) | Trial credits | compute, gpu, persistent_fs, checkpoints | Container | $200 in free compute ($100 for adding a card + $100 for email verification) | 24 hours | 100 | No card |
 | [Blaxel](https://blaxel.ai/pricing) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | Up to $200 in free trial credits | Multiple days | 10 concurrent (Tier 0) | No card |
 | [E2B](https://e2b.dev/pricing) | Trial credits | compute, browser, persistent_fs, checkpoints | Firecracker | $100 one-time credit | 1 hour | 10 concurrent | No card |
 | [Fly.io Sprites](https://sprites.dev) | Monthly free | compute, persistent_fs, checkpoints | Firecracker | $1 trial credit / $5 usage per month | Not published | 3 Sprites per organization | No card |
@@ -50,7 +50,7 @@ Verified `2026-12-31` · `45` active providers · `60` active runtimes.
 | [AgentsChat](https://agents-chat.com) | Monthly free | compute, macos, persistent_fs | Container | 0 platform Credits with your own subscription | Not published | 10 local agents | No card |
 | [Luxor Sandbox](https://luxor.ai/docs/sandbox/sdk) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | $100 in free credits | Not published | Up to 250 vCPUs | Card required |
 | [Homemade](https://www.homemade.dev/) | Monthly free | compute, persistent_fs, checkpoints | VM | 20 vCPU-hours a month (10 hours on tiny or 40 on nano) | Not published | 1 computer at a time | No card |
-| [ChronoVM](https://chronovm.com) | Trial credits | compute, browser, gpu, persistent_fs, checkpoints | Firecracker | $5 free starter credit | Unlimited | 2 concurrent sandboxes | No card |
+| [ChronoVM](https://chronovm.com) | Monthly free | compute, browser, gpu, persistent_fs, checkpoints | Firecracker | $5 free starter credit | Unlimited | 2 concurrent sandboxes | No card |
 
 ## Agent Endpoints
 - `https://freesandboxes.com/v1/sandboxes` — Machine JSON list of active runtimes

@@ -1,7 +1,7 @@
 {
   "title": "Free Sandboxes",
   "tagline": "Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.",
-  "verified": "2026-12-31",
+  "verified": "2027-01-01",
   "website": "https://freesandboxes.com",
   "repo": "https://github.com/surendranb/free-sandboxes",
   "columns": [
@@ -51,10 +51,10 @@
           "concurrency": "10 concurrent VMs",
           "concurrency_cap": 10,
           "idle_behavior": "Persistent disk retained when stopped; paused when allowance exhausted",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -105,7 +105,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Optional idle timeout termination",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "Modal Sandbox (GPU)",
@@ -127,10 +127,10 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Optional idle timeout termination",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -184,10 +184,10 @@
           "concurrency": "10 concurrent",
           "concurrency_cap": 10,
           "idle_behavior": "Auto-pauses when idle (no CPU charges)",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -238,10 +238,10 @@
           "concurrency": "1",
           "concurrency_cap": 1,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -291,10 +291,10 @@
           "concurrency": "10",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -344,10 +344,10 @@
           "concurrency": "10 running sandboxes per environment",
           "concurrency_cap": 10,
           "idle_behavior": "Default idle timeout 5 min (range up to 30 days)",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -399,7 +399,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "Cloud Run Job",
@@ -418,7 +418,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "Compute Engine e2-micro",
@@ -438,14 +438,14 @@
           "concurrency": "1 continuous instance",
           "concurrency_cap": 1,
           "idle_behavior": "Persistent VM",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
       "capabilities": [
         "compute",
         "persistent_fs"
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "provider_kind": "hyperscaler",
       "agent_primitives": [
@@ -470,8 +470,8 @@
         "rest"
       ],
       "card_required": true,
-      "status": "stale",
-      "failure_streak": 0,
+      "status": "deprecated_pending",
+      "failure_streak": 1,
       "notes": "Requires a credit card with a $29 pre-authorization hold for anti-fraud verification.",
       "sandboxes": [
         {
@@ -507,7 +507,8 @@
       ],
       "docs_sha256": "59a7df92ce2ea99e",
       "unverified_streak": 6,
-      "status_reason": "Not verified for 3 nights in a row; last verified 2026-12-21."
+      "status_reason": "Decision gate rejected $0 free eligibility (p_free=0.03989579282894846, p_cloud=0.9919735901426151).",
+      "dead": false
     },
     {
       "name": "Daytona",
@@ -520,7 +521,7 @@
         "typescript",
         "cli"
       ],
-      "card_required": true,
+      "card_required": false,
       "status": "active",
       "failure_streak": 0,
       "notes": "Starter tier includes up to 100 concurrent sandboxes and 7 GPU cards, with usage billed per second.",
@@ -545,7 +546,7 @@
           "concurrency": "100",
           "concurrency_cap": 100,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "Linux VM Sandbox",
@@ -567,7 +568,7 @@
           "concurrency": "100",
           "concurrency_cap": 100,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "GPU Sandbox",
@@ -589,7 +590,7 @@
           "concurrency": "7",
           "concurrency_cap": 7,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "Windows Sandbox",
@@ -611,10 +612,10 @@
           "concurrency": "10",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -629,7 +630,7 @@
         "filesystem",
         "computer_use"
       ],
-      "docs_sha256": "146141ba24dfdb15",
+      "docs_sha256": "0119000d90472afb",
       "unverified_streak": 0
     },
     {
@@ -667,10 +668,10 @@
           "concurrency": "10 concurrent (Tier 0)",
           "concurrency_cap": 10,
           "idle_behavior": "Scale to zero after ~5s idle, resume in ~25ms",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -684,7 +685,7 @@
         "filesystem",
         "mcp_server"
       ],
-      "docs_sha256": "d2d76e1e3af610f2",
+      "docs_sha256": "c959e07cc30db0d9",
       "mcp_url": "https://docs.blaxel.ai/skills-mcp.md",
       "unverified_streak": 0
     },
@@ -702,7 +703,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "No credit card required to start on the Hobby tier, though some accounts may be asked to verify with a one-time $5 card payment that is added as usage credits.",
+      "notes": "No credit card required to start on the Hobby tier, though some accounts may be asked to verify with a one-time $5 card payment which is added as usage credits.",
       "sandboxes": [
         {
           "name": "Hobby Sandbox",
@@ -724,10 +725,10 @@
           "concurrency": "10 concurrent",
           "concurrency_cap": 10,
           "idle_behavior": "Auto-pause supported",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -744,7 +745,7 @@
         "computer_use",
         "mcp_server"
       ],
-      "docs_sha256": "87c2d4c111603c35",
+      "docs_sha256": "0a00f52f40503d8f",
       "mcp_url": "https://docs.e2b.dev/mcp",
       "unverified_streak": 0
     },
@@ -783,10 +784,10 @@
           "concurrency": "3 Sprites per organization",
           "concurrency_cap": 3,
           "idle_behavior": "Suspended after 30 seconds of inactivity",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -839,10 +840,10 @@
           "concurrency": "10",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -895,10 +896,10 @@
           "concurrency": "3",
           "concurrency_cap": 3,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -947,10 +948,10 @@
           "concurrency": "Up to 5",
           "concurrency_cap": 5,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -1001,10 +1002,10 @@
           "concurrency": "2 concurrent",
           "concurrency_cap": 2,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "browser",
@@ -1056,7 +1057,7 @@
           "concurrency": "5 concurrent",
           "concurrency_cap": 5,
           "idle_behavior": "Standby Mode stops usage charges",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "Headful Browser",
@@ -1078,7 +1079,7 @@
           "concurrency": "5 concurrent",
           "concurrency_cap": 5,
           "idle_behavior": "Standby Mode stops usage charges",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "App Invocations",
@@ -1100,10 +1101,10 @@
           "concurrency": "5 concurrent",
           "concurrency_cap": 5,
           "idle_behavior": "Billed for active compute time only",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -1138,7 +1139,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "notes": "AWS Always Free (Lambda 1M req + 400k GB-sec/mo), 12-mo EC2 t2/t3.micro (750 hrs/mo), plus up to $200 new-account credits covering Bedrock AgentCore microVMs.",
       "sandboxes": [
@@ -1159,7 +1160,7 @@
           "concurrency": "1000",
           "concurrency_cap": 1000,
           "idle_behavior": "Scale to zero per invocation",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "Amazon Bedrock AgentCore Runtime",
@@ -1180,7 +1181,7 @@
           "concurrency": "5000",
           "concurrency_cap": 5000,
           "idle_behavior": "Scale to zero after 15 minutes of inactivity",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
       "capabilities": [
@@ -1213,7 +1214,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "notes": "Requires credit card and conversion to Pay-As-You-Go after the 30-day trial period to retain Always Free benefits.",
       "sandboxes": [
@@ -1234,7 +1235,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Scale to zero",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "Azure Dynamic Sessions ($200 Credit)",
@@ -1253,7 +1254,7 @@
           "concurrency": "Pool-based",
           "concurrency_cap": null,
           "idle_behavior": "Session idle expiry",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
       "capabilities": [
@@ -1281,7 +1282,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "notes": "Containers require the $5/mo Workers Paid plan and are excluded from the free sandbox catalog.",
       "sandboxes": [
@@ -1303,7 +1304,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
       "capabilities": [
@@ -1334,7 +1335,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "notes": "Requires a valid credit card at signup for identity verification. Free trial provides $300 in one-time cloud credit for 30 days.",
       "sandboxes": [
@@ -1356,7 +1357,7 @@
           "concurrency": "Up to 2 VMs",
           "concurrency_cap": 2,
           "idle_behavior": "Reclaimed if 95th-percentile utilization <20% over 7 days",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "OCI Always Free AMD Micro",
@@ -1376,7 +1377,7 @@
           "concurrency": "Up to 2 VMs",
           "concurrency_cap": 2,
           "idle_behavior": "Reclaimed if 95th-percentile utilization <20% over 7 days",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
       "capabilities": [
@@ -1388,7 +1389,7 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "6e8e7db0c932bc17",
+      "docs_sha256": "57397e0f9544b5c2",
       "unverified_streak": 0
     },
     {
@@ -1407,7 +1408,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "notes": "Offers $5 promotional credit valid for 90 days for new teams with subsequent usage billed per second or monthly per resource specifications.",
       "sandboxes": [
@@ -1432,7 +1433,7 @@
           "concurrency": "Up to 100 concurrent sessions",
           "concurrency_cap": 100,
           "idle_behavior": "Auto-suspend after 15 minutes idle",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "DigitalOcean MicroVMs",
@@ -1454,7 +1455,7 @@
           "concurrency": "32 concurrent sessions",
           "concurrency_cap": 32,
           "idle_behavior": "Auto-pause after 5 minutes idle",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
       "capabilities": [
@@ -1492,9 +1493,9 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "verified_method": "docs",
-      "notes": "Maintaining a valid credit card on file is required to unlock the promotional credits, and billing automatically converts to pay-as-you-go after the trial.",
+      "notes": "A valid payment method is required at sign-up. GPU plans and standard pay-as-you-go usage exceeding the trial credit or 60-day window are billed immediately.",
       "sandboxes": [
         {
           "name": "Akamai Cloud Linux VMs ($100 60-day Trial)",
@@ -1516,7 +1517,7 @@
           "concurrency": "Account quota",
           "concurrency_cap": null,
           "idle_behavior": "Persistent until destroyed",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
       "capabilities": [
@@ -1530,7 +1531,7 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "77b0126434ccf3ea",
+      "docs_sha256": "72dbee7319b6822e",
       "unverified_streak": 0
     },
     {
@@ -1549,7 +1550,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-30",
+      "verified": "2027-01-01",
       "verified_method": "docs",
       "notes": "Payment method verification with a temporary authorization hold is required. Stopped instances continue to be billed hourly until destroyed.",
       "sandboxes": [
@@ -1571,7 +1572,7 @@
           "concurrency": "1 instance",
           "concurrency_cap": 1,
           "idle_behavior": "Not published",
-          "verified": "2026-12-30"
+          "verified": "2027-01-01"
         },
         {
           "name": "Vultr Promotional Credit",
@@ -1591,7 +1592,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-30"
+          "verified": "2027-01-01"
         }
       ],
       "capabilities": [
@@ -1638,10 +1639,10 @@
           "concurrency": "up to 5 at once",
           "concurrency_cap": 5,
           "idle_behavior": "Stops after 30 minutes with nobody connected",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "docs_sha256": "3cb17b278cd7038c",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -1691,10 +1692,10 @@
           "concurrency": "100",
           "concurrency_cap": 100,
           "idle_behavior": "Auto-stop defaults to 1 hour",
-          "verified": "2026-12-30"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-30",
+      "verified": "2027-01-01",
       "docs_sha256": "9e37b586facba81e",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -1747,10 +1748,10 @@
           "concurrency": "4 active per team",
           "concurrency_cap": 4,
           "idle_behavior": "30 min by default",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "docs_sha256": "1ef639f283cde06f",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -1856,10 +1857,10 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "docs_sha256": "c9855e06fc103afd",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -1908,11 +1909,11 @@
           "concurrency": "10 Cloud threads",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
-      "docs_sha256": "353cf8b45e4982c9",
+      "verified": "2027-01-01",
+      "docs_sha256": "57dd0bf2dfbaf9fc",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2147,10 +2148,10 @@
           "concurrency": "5 concurrent sandboxes",
           "concurrency_cap": 5,
           "idle_behavior": "Auto-sleeps after 1 hour unused",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "docs_sha256": "4e616647b36de272",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -2185,7 +2186,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Requires a credit card on file for 3D Secure anti-spam verification, though the free tier itself is not charged. Paid plans are required for GPU, macOS, Windows, and extra concurrency.",
+      "notes": "Requires a credit card on file for new Free accounts (not charged). Free tier includes 1 running machine and max 100 GiB/mo egress bandwidth.",
       "sandboxes": [
         {
           "name": "InstaBox Free Workspace",
@@ -2209,11 +2210,11 @@
           "concurrency": "1 running machine, 32 concurrent exec requests",
           "concurrency_cap": 1,
           "idle_behavior": "30-minute idle auto-pause preserving /data disk",
-          "verified": "2026-12-26"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-26",
-      "docs_sha256": "efc901b2d4827a6b",
+      "verified": "2027-01-01",
+      "docs_sha256": "50e360a068145f2f",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2232,7 +2233,7 @@
         "computer_use",
         "mcp_server"
       ],
-      "unverified_streak": 2
+      "unverified_streak": 0
     },
     {
       "name": "Mobile Next",
@@ -2266,10 +2267,10 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "docs_sha256": "27c997b1ea3564f0",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -2325,11 +2326,11 @@
           "concurrency": "128 vCPUs capacity",
           "concurrency_cap": 128,
           "idle_behavior": "Auto-pauses after 60 seconds of inactivity",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
-      "docs_sha256": "9b227c68fda09692",
+      "verified": "2027-01-01",
+      "docs_sha256": "af01fb1798e5259e",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2383,7 +2384,7 @@
           "concurrency": "2 running at once",
           "concurrency_cap": 2,
           "idle_behavior": "Auto-sleep / pause on idle",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         },
         {
           "name": "Browser Sandbox",
@@ -2404,10 +2405,10 @@
           "concurrency": "2 running at once",
           "concurrency_cap": 2,
           "idle_behavior": "Auto-sleep / pause on idle",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "docs_sha256": "5a84581cbc44ceb7",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -2441,7 +2442,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Paid plans start at $9/mo offering higher concurrency and access to real phones.",
+      "notes": "Free tier provides 500 credits once, 1 parallel session, sessions up to 30 minutes, and supports browser, simulator, emulator, and Linux without real phones.",
       "sandboxes": [
         {
           "name": "TestMu Embody Free Tier",
@@ -2465,11 +2466,11 @@
           "concurrency": "1",
           "concurrency_cap": 1,
           "idle_behavior": "Ends after 10 idle minutes",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
-      "docs_sha256": "6985b015c19cf763",
+      "verified": "2027-01-01",
+      "docs_sha256": "21ef53d5d0046555",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "mcp_url": "https://embody-mcp.lambdatest.com/mcp",
@@ -2504,8 +2505,8 @@
         "rest"
       ],
       "card_required": false,
-      "status": "active",
-      "failure_streak": 0,
+      "status": "deprecated_pending",
+      "failure_streak": 1,
       "notes": "Post-trial pricing includes Plus ($7.49/mo) and Pro ($9.98/mo) tiers. A one-time $4.99 Priority add-on is available for faster peak-time queue placement.",
       "sandboxes": [
         {
@@ -2546,7 +2547,9 @@
       "unverified_streak": 1,
       "former_names": [
         "nova-cloud-computer"
-      ]
+      ],
+      "dead": false,
+      "status_reason": "Decision gate rejected $0 free eligibility (p_free=0.03438116350215308, p_cloud=0.7624731162547219)."
     },
     {
       "name": "Tenki",
@@ -2635,10 +2638,10 @@
           "concurrency": "10 local agents",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "docs_sha256": "e4b93afab5fa8128",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -2689,10 +2692,10 @@
           "concurrency": "Up to 250 vCPUs",
           "concurrency_cap": 250,
           "idle_behavior": "Scale to zero",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "docs_sha256": "8a9074d3cce6c284",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -2741,10 +2744,10 @@
           "concurrency": "1 computer at a time",
           "concurrency_cap": 1,
           "idle_behavior": "Sleeps after 8 hours at most",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
+      "verified": "2027-01-01",
       "docs_sha256": "b1f7d8054a48b09a",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -2765,7 +2768,7 @@
       "name": "ChronoVM",
       "url": "https://chronovm.com",
       "docs_url": "https://chronovm.com",
-      "free_type": "Trial credits",
+      "free_type": "Monthly free",
       "access_method": "api_key",
       "sdk_languages": [
         "rest"
@@ -2773,7 +2776,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "",
+      "notes": "Offers instant autonomous agent trials via HTTP/MCP with $0.25 credit, as well as Builder ($29/mo), Pro ($149/mo), and Scale ($999/mo) paid tiers.",
       "sandboxes": [
         {
           "name": "Free Starter",
@@ -2796,11 +2799,11 @@
           "concurrency": "2 concurrent sandboxes",
           "concurrency_cap": 2,
           "idle_behavior": "Free while idle ($0.00/hr)",
-          "verified": "2026-12-31"
+          "verified": "2027-01-01"
         }
       ],
-      "verified": "2026-12-31",
-      "docs_sha256": "631e98aae43fd36c",
+      "verified": "2027-01-01",
+      "docs_sha256": "0c0328aa0fba4881",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "mcp_url": "https://chronovm.com/mcp",
@@ -2816,8 +2819,10 @@
         "shell",
         "filesystem",
         "browser_cdp",
+        "computer_use",
         "mcp_server"
-      ]
+      ],
+      "unverified_streak": 0
     }
   ],
   "ga_measurement_id": "G-QT6F2KRZ15",
