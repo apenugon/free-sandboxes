@@ -1,6 +1,6 @@
 {
-  "run_id": "2f225582e656",
-  "timestamp": "2027-01-02T08:46:20.544081+00:00",
+  "run_id": "916884a1801c",
+  "timestamp": "2027-01-02T09:47:09.537976+00:00",
   "entry_point": "nightly_ci",
   "model_cascade": [
     "gemini-3.5-flash-lite",
@@ -10,47 +10,44 @@
     "gemini-3.6-flash",
     "gemini-2.5-flash"
   ],
-  "audited": 9,
+  "audited": 3,
   "active": 2,
-  "changed": 1,
-  "deprecated": 4,
+  "changed": 0,
+  "deprecated": 1,
   "inconclusive": 0,
   "discovered": 0,
-  "promoted": 0,
+  "promoted": 1,
   "routes": {
     "web": {
-      "audited": 9,
+      "audited": 3,
       "active": 2,
-      "changed": 1,
-      "deprecated": 4,
-      "inconclusive": 0,
-      "skipped": 2
+      "changed": 0,
+      "deprecated": 1,
+      "inconclusive": 0
     }
   },
   "contradictions": [
-    "Runtime [DEPRECATED]: Corroborated deprecation/paywall (streak=2); quarantined.",
-    "Tenki [CHANGED]: Tenki officially rebranded to Luxor Agent Cloud on November 16, 2026, offering a $100 one-time free credit on the Starter plan requiring a credit card with a $0 authorization.",
-    "Koyeb [DEPRECATED]: Corroborated deprecation/paywall (streak=2); quarantined.",
-    "celasay [DEPRECATED]: Deprecation or paywall flagged; preserved catalog pending corroboration.",
-    "tale [DEPRECATED]: Deprecation or paywall flagged; preserved catalog pending corroboration."
+    "cloudfield [DEPRECATED]: Deprecation or paywall flagged; preserved catalog pending corroboration."
   ],
   "night": {
     "verdict": "ok",
     "blocking": [],
     "warnings": [],
     "metrics": {
-      "providers_active": 43,
-      "providers_verified_48h": 42,
-      "coverage_48h": 0.977,
-      "oldest_active_verified": "2026-12-27",
-      "oldest_active_age_days": 6,
-      "audited": 9,
+      "providers_active": 44,
+      "providers_verified_48h": 44,
+      "coverage_48h": 1.0,
+      "oldest_active_verified": "2027-01-02",
+      "oldest_active_age_days": 0,
+      "audited": 3,
       "inconclusive": 0,
       "inconclusive_providers": [],
-      "browser_attempts": 7,
-      "browser_ok": 7,
+      "browser_attempts": 2,
+      "browser_ok": 2,
       "stale_providers": [],
-      "renamed": []
+      "renamed": [
+        "skills"
+      ]
     },
     "cleaned_fields": 0,
     "api_budgets": {
@@ -60,10 +57,10 @@
           "tpm": 90000,
           "rpd": 100
         },
-        "requests": 7,
-        "tokens": 889699,
-        "peak_tokens_per_minute": 284674,
-        "waited_s": 24.3,
+        "requests": 2,
+        "tokens": 250118,
+        "peak_tokens_per_minute": 137935,
+        "waited_s": 0.0,
         "throttled_by_api": 0
       },
       "decision:gemini-decision-1": {
@@ -84,9 +81,9 @@
           "tpm": 45000,
           "rpd": 10000
         },
-        "requests": 11,
-        "tokens": 45227,
-        "peak_tokens_per_minute": 32952,
+        "requests": 5,
+        "tokens": 10582,
+        "peak_tokens_per_minute": 6495,
         "waited_s": 0.0,
         "throttled_by_api": 0
       },
@@ -120,9 +117,9 @@
           "tpm": 225000,
           "rpd": 500
         },
-        "requests": 5,
-        "tokens": 14600,
-        "peak_tokens_per_minute": 5646,
+        "requests": 3,
+        "tokens": 10560,
+        "peak_tokens_per_minute": 5702,
         "waited_s": 0.0,
         "throttled_by_api": 1
       },
@@ -167,126 +164,38 @@
   },
   "results": [
     {
-      "provider": "Runtime",
+      "provider": "skills",
       "route": "web",
       "acquisition_mode": "llms_md",
       "ok": true,
-      "status": "deprecated",
-      "is_free_active": false,
-      "summary": "Decision gate rejected $0 free eligibility (p_free=0.18462620035835414, p_cloud=0.9969780899089983).",
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Corevelos provides a hardware-isolated microVM runtime for agents and apps with a 14-day Free Trial offering 1 vCPU, 2 GiB RAM, 1 active VM, and 5-minute idle auto-pause.",
       "duration_s": 4.05,
       "error_code": null,
       "agent_meta": {
         "acquisition_mode": "llms_md"
       },
-      "write_applied": false,
-      "review_required": true,
-      "review_reason": "Corroborated deprecation/paywall (streak=2); quarantined.",
-      "sandboxes_before": 1,
-      "sandboxes_after": 1,
-      "renamed_from": ""
-    },
-    {
-      "provider": "Tenki",
-      "route": "web",
-      "acquisition_mode": "antigravity_chrome",
-      "ok": true,
-      "status": "changed",
-      "is_free_active": true,
-      "summary": "Tenki officially rebranded to Luxor Agent Cloud on November 16, 2026, offering a $100 one-time free credit on the Starter plan requiring a credit card with a $0 authorization.",
-      "duration_s": 54.73,
-      "error_code": null,
-      "agent_meta": {
-        "acquisition_mode": "antigravity_chrome",
-        "steps": 26,
-        "attempts": 1
-      },
       "write_applied": true,
       "review_required": false,
       "review_reason": "",
-      "sandboxes_before": 1,
+      "sandboxes_before": 0,
       "sandboxes_after": 1,
-      "renamed_from": ""
+      "renamed_from": "skills"
     },
     {
-      "provider": "InstaBox",
+      "provider": "cloudfield",
       "route": "web",
-      "acquisition_mode": "antigravity_chrome",
-      "ok": true,
-      "status": "active",
-      "is_free_active": true,
-      "summary": "InstaBox offers an active free tier with 1 running machine providing 4 vCPU, 8 GiB RAM, and 20 GiB disk allowance, requiring a credit card verification on sign up.",
-      "duration_s": 121.06,
-      "error_code": null,
-      "agent_meta": {
-        "acquisition_mode": "antigravity_chrome",
-        "steps": 26,
-        "attempts": 1
-      },
-      "write_applied": true,
-      "review_required": false,
-      "review_reason": "",
-      "sandboxes_before": 1,
-      "sandboxes_after": 1,
-      "renamed_from": ""
-    },
-    {
-      "provider": "Koyeb",
-      "route": "web",
-      "acquisition_mode": "antigravity_chrome",
+      "acquisition_mode": "llms_then_chrome",
       "ok": true,
       "status": "deprecated",
       "is_free_active": false,
-      "summary": "Decision gate rejected $0 free eligibility (p_free=0.06799616380880959, p_cloud=0.9959971917107884).",
-      "duration_s": 174.22,
+      "summary": "Decision gate rejected $0 free eligibility (p_free=0.1629921667012524, p_cloud=0.11348053340448323).",
+      "duration_s": 94.77,
       "error_code": null,
       "agent_meta": {
         "acquisition_mode": "antigravity_chrome",
-        "steps": 12,
-        "attempts": 1
-      },
-      "write_applied": false,
-      "review_required": true,
-      "review_reason": "Corroborated deprecation/paywall (streak=2); quarantined.",
-      "sandboxes_before": 1,
-      "sandboxes_after": 1,
-      "renamed_from": ""
-    },
-    {
-      "provider": "Oracle Cloud (OCI)",
-      "route": "web",
-      "acquisition_mode": "antigravity_chrome",
-      "ok": true,
-      "status": "active",
-      "is_free_active": true,
-      "summary": "Oracle Cloud provides an Always Free tier featuring up to 1,500 OCPU-hours/month of Ampere A1 compute and up to 2 AMD Micro VMs, alongside 200 GB of total block volume storage.",
-      "duration_s": 336.53,
-      "error_code": null,
-      "agent_meta": {
-        "acquisition_mode": "antigravity_chrome",
-        "steps": 20,
-        "attempts": 1
-      },
-      "write_applied": true,
-      "review_required": false,
-      "review_reason": "",
-      "sandboxes_before": 2,
-      "sandboxes_after": 2,
-      "renamed_from": ""
-    },
-    {
-      "provider": "celasay",
-      "route": "web",
-      "acquisition_mode": "antigravity_chrome",
-      "ok": true,
-      "status": "deprecated",
-      "is_free_active": false,
-      "summary": "Decision gate rejected $0 free eligibility (p_free=0.03290559352618737, p_cloud=0.793280539054678).",
-      "duration_s": 532.22,
-      "error_code": null,
-      "agent_meta": {
-        "acquisition_mode": "antigravity_chrome",
-        "steps": 21,
+        "steps": 16,
         "attempts": 1
       },
       "write_applied": false,
@@ -300,54 +209,22 @@
       "provider": "CreateOS",
       "route": "web",
       "acquisition_mode": "antigravity_chrome",
-      "ok": false,
-      "status": "skipped",
-      "is_free_active": null,
-      "summary": "Evaluate wall-clock budget reached before the decision gate; left for the next run.",
-      "duration_s": 900.0,
-      "write_applied": false,
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "CreateOS provides Firecracker-isolated micro-VM and browser sandboxes through the createos.sh domain, offering 500 free trial credits for new accounts with a 1 vCPU / 1 GiB RAM / 10 GiB disk limit.",
+      "duration_s": 266.22,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 18,
+        "attempts": 1
+      },
+      "write_applied": true,
       "review_required": false,
       "review_reason": "",
       "sandboxes_before": 1,
       "sandboxes_after": 1,
-      "renamed_from": ""
-    },
-    {
-      "provider": "tale",
-      "route": "web",
-      "acquisition_mode": "llms_then_chrome",
-      "ok": true,
-      "status": "deprecated",
-      "is_free_active": false,
-      "summary": "Tale is an open-source MIT-licensed AI agent workspace that is free to self-host, but there is no public recurring monthly free tier or self-serve $0 hosted cloud sandbox available on Tale Cloud.",
-      "duration_s": 846.95,
-      "error_code": null,
-      "agent_meta": {
-        "acquisition_mode": "antigravity_chrome",
-        "steps": 13,
-        "attempts": 1
-      },
-      "write_applied": false,
-      "review_required": true,
-      "review_reason": "Deprecation or paywall flagged; preserved catalog pending corroboration.",
-      "sandboxes_before": 0,
-      "sandboxes_after": 0,
-      "renamed_from": ""
-    },
-    {
-      "provider": "cloudfield",
-      "route": "web",
-      "acquisition_mode": "llms_md",
-      "ok": false,
-      "status": "skipped",
-      "is_free_active": null,
-      "summary": "Evaluate wall-clock budget reached before the Chrome escalation; left for the next run.",
-      "duration_s": 900.03,
-      "write_applied": false,
-      "review_required": false,
-      "review_reason": "",
-      "sandboxes_before": 0,
-      "sandboxes_after": 0,
       "renamed_from": ""
     }
   ]

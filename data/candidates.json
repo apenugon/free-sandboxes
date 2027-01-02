@@ -457,6 +457,18 @@
     "docs_url": "https://cloudfield.ai",
     "source": "github_search",
     "discovered_on": "2027-01-02",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2027-01-02",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.1629921667012524, p_cloud=0.11348053340448323)."
+  },
+  {
+    "name": "skills",
+    "url": "https://corevelos.com",
+    "docs_url": "https://corevelos.com",
+    "source": "github_search",
+    "discovered_on": "2027-01-02",
+    "status": "promoted",
+    "evaluated_on": "2027-01-02",
+    "summary": "Corevelos provides a hardware-isolated microVM runtime for agents and apps with a 14-day Free Trial offering 1 vCPU, 2 GiB RAM, 1 active VM, and 5-minute idle auto-pause."
   }
 ]

@@ -1781,7 +1781,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Domain updated to createos.sh. Free plan includes up to 10 sandboxes per rolling 24 hours.",
+      "notes": "Domain officially operates at createos.sh; createos.dev times out. Free tier is strictly capped at 1 concurrent sandbox, 10 per day, with 0 external disks or custom templates.",
       "sandboxes": [
         {
           "name": "CreateOS Free Sandbox",
@@ -1803,11 +1803,11 @@
           "concurrency": "1 concurrent sandbox",
           "concurrency_cap": 1,
           "idle_behavior": "Auto-pause configurable; paused vCPU stops billing while memory and storage continue",
-          "verified": "2026-12-27"
+          "verified": "2027-01-02"
         }
       ],
-      "verified": "2026-12-27",
-      "docs_sha256": "9924c555e8d17493",
+      "verified": "2027-01-02",
+      "docs_sha256": "eacf8c05973f742a",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1823,7 +1823,7 @@
         "browser_cdp",
         "computer_use"
       ],
-      "unverified_streak": 1
+      "unverified_streak": 0
     },
     {
       "name": "Padar.ai",
@@ -2844,6 +2844,57 @@
         "mcp_server"
       ],
       "unverified_streak": 0
+    },
+    {
+      "name": "Corevelos",
+      "url": "https://corevelos.com",
+      "docs_url": "https://corevelos.com",
+      "free_type": "Time-limited trial",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Paid tiers use prepaid-credits-only starting from a $20 lifetime top-up.",
+      "sandboxes": [
+        {
+          "name": "Free Trial",
+          "cost": "$0",
+          "allowance": "14-day free trial",
+          "capabilities": [
+            "compute",
+            "persistent_fs"
+          ],
+          "isolation": "KVM",
+          "vcpu": "1 vCPU",
+          "ram": "2 GiB",
+          "disk": "Not published",
+          "gpu": "None",
+          "max_session": "1h hard VM lifetime",
+          "max_session_minutes": 60,
+          "concurrency": "1 active VM",
+          "concurrency_cap": 1,
+          "idle_behavior": "5m idle auto-pause",
+          "verified": "2027-01-02"
+        }
+      ],
+      "verified": "2027-01-02",
+      "docs_sha256": "a5330633a8815aab",
+      "verified_method": "docs",
+      "provider_kind": "turnkey_sandbox",
+      "mcp_url": "https://api.corevelos.com/mcp",
+      "capabilities": [
+        "compute",
+        "persistent_fs"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "mcp_server"
+      ]
     }
   ],
   "ga_measurement_id": "G-QT6F2KRZ15",
