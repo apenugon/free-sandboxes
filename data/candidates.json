@@ -377,9 +377,9 @@
     "docs_url": "https://celasay.vercel.app",
     "source": "github_search",
     "discovered_on": "2026-12-25",
-    "status": "pending",
-    "evaluated_on": "2026-12-31",
-    "summary": "web acquisition failed (AGENT_TIMEOUT): "
+    "status": "rejected",
+    "evaluated_on": "2027-01-02",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.03290559352618737, p_cloud=0.793280539054678)."
   },
   {
     "name": "AgentsChat",
@@ -447,7 +447,9 @@
     "docs_url": "https://tale.dev",
     "source": "github_search",
     "discovered_on": "2027-01-02",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2027-01-02",
+    "summary": "Tale is an open-source MIT-licensed AI agent workspace that is free to self-host, but there is no public recurring monthly free tier or self-serve $0 hosted cloud sandbox available on Tale Cloud."
   },
   {
     "name": "cloudfield",

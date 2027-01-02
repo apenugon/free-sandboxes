@@ -470,8 +470,8 @@
         "rest"
       ],
       "card_required": true,
-      "status": "deprecated_pending",
-      "failure_streak": 1,
+      "status": "deprecated",
+      "failure_streak": 2,
       "notes": "Requires a credit card with a $29 pre-authorization hold for anti-fraud verification.",
       "sandboxes": [
         {
@@ -507,8 +507,8 @@
       ],
       "docs_sha256": "59a7df92ce2ea99e",
       "unverified_streak": 6,
-      "status_reason": "Decision gate rejected $0 free eligibility (p_free=0.03989579282894846, p_cloud=0.9919735901426151).",
-      "dead": false
+      "status_reason": "Decision gate rejected $0 free eligibility (p_free=0.06799616380880959, p_cloud=0.9959971917107884).",
+      "dead": true
     },
     {
       "name": "Daytona",
@@ -1335,9 +1335,9 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2027-01-01",
+      "verified": "2027-01-02",
       "verified_method": "docs",
-      "notes": "Requires a valid credit card at signup for identity verification. Free trial provides $300 in one-time cloud credit for 30 days.",
+      "notes": "Requires a valid credit card and phone verification at signup with a potential temporary authorization hold.",
       "sandboxes": [
         {
           "name": "OCI Always Free Ampere A1",
@@ -1357,7 +1357,7 @@
           "concurrency": "Up to 2 VMs",
           "concurrency_cap": 2,
           "idle_behavior": "Reclaimed if 95th-percentile utilization <20% over 7 days",
-          "verified": "2027-01-01"
+          "verified": "2027-01-02"
         },
         {
           "name": "OCI Always Free AMD Micro",
@@ -1377,7 +1377,7 @@
           "concurrency": "Up to 2 VMs",
           "concurrency_cap": 2,
           "idle_behavior": "Reclaimed if 95th-percentile utilization <20% over 7 days",
-          "verified": "2027-01-01"
+          "verified": "2027-01-02"
         }
       ],
       "capabilities": [
@@ -1389,7 +1389,7 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "57397e0f9544b5c2",
+      "docs_sha256": "f28669a9650ea3c4",
       "unverified_streak": 0
     },
     {
@@ -2187,7 +2187,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Requires a credit card on file for new Free accounts (not charged). Free tier includes 1 running machine and max 100 GiB/mo egress bandwidth.",
+      "notes": "New free accounts require a credit card via Stripe to prevent spam (not charged). GPU, Windows, and macOS beyond specific limits require paid upgrades.",
       "sandboxes": [
         {
           "name": "InstaBox Free Workspace",
@@ -2211,11 +2211,11 @@
           "concurrency": "1 running machine, 32 concurrent exec requests",
           "concurrency_cap": 1,
           "idle_behavior": "30-minute idle auto-pause preserving /data disk",
-          "verified": "2027-01-01"
+          "verified": "2027-01-02"
         }
       ],
-      "verified": "2027-01-01",
-      "docs_sha256": "50e360a068145f2f",
+      "verified": "2027-01-02",
+      "docs_sha256": "922c58afc7d3c7d4",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2303,8 +2303,8 @@
         "rest"
       ],
       "card_required": false,
-      "status": "deprecated_pending",
-      "failure_streak": 1,
+      "status": "deprecated",
+      "failure_streak": 2,
       "notes": "Offers $5.00 usage credit over 7 days for new users, billing on active compute time thereafter.",
       "sandboxes": [
         {
@@ -2352,7 +2352,7 @@
       "former_names": [
         "go"
       ],
-      "dead": false,
+      "dead": true,
       "status_reason": "Decision gate rejected $0 free eligibility (p_free=0.18462620035835414, p_cloud=0.9969780899089983)."
     },
     {
@@ -2564,7 +2564,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Tenki rebranded to Luxor Agent Cloud (luxor.ai). tenki.dev domain is currently unreachable.",
+      "notes": "Tenki rebranded to Luxor Agent Cloud on November 16, 2026. Legacy Tenki names stop working January 1, 2027. Payment method required with auto-reload enabled by default; full internet egress is paywalled until at least one paid credit purchase is made.",
       "sandboxes": [
         {
           "name": "Starter Sandbox",
@@ -2582,14 +2582,14 @@
           "gpu": "Not supported",
           "max_session": "24 hours per session",
           "max_session_minutes": 1440,
-          "concurrency": "250 vCPUs, 500 GiB RAM workspace limit",
+          "concurrency": "250 concurrent vCPUs, 500 GiB RAM workspace limit",
           "concurrency_cap": 250,
           "idle_behavior": "Auto-paused at max duration or manually",
-          "verified": "2026-12-31"
+          "verified": "2027-01-02"
         }
       ],
-      "verified": "2026-12-31",
-      "docs_sha256": "ec15dad72dafe09e",
+      "verified": "2027-01-02",
+      "docs_sha256": "747dec786f6558b5",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
