@@ -427,7 +427,9 @@
     "docs_url": "https://www.coastedcode.com/lab",
     "source": "hn_algolia",
     "discovered_on": "2026-12-30",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2027-01-02",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.17291417255336616, p_cloud=0.014943182891703075)."
   },
   {
     "name": "chronovm",
@@ -438,5 +440,21 @@
     "status": "promoted",
     "evaluated_on": "2026-12-31",
     "summary": "ChronoVM provides a high-performance Linux microVM cloud for parallel agent swarms featuring a free starter tier with $5 credit and up to 2 concurrent sandboxes."
+  },
+  {
+    "name": "tale",
+    "url": "https://tale.dev",
+    "docs_url": "https://tale.dev",
+    "source": "github_search",
+    "discovered_on": "2027-01-02",
+    "status": "pending"
+  },
+  {
+    "name": "cloudfield",
+    "url": "https://cloudfield.ai",
+    "docs_url": "https://cloudfield.ai",
+    "source": "github_search",
+    "discovered_on": "2027-01-02",
+    "status": "pending"
   }
 ]
